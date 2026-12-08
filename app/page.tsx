@@ -42,7 +42,18 @@ export default function Portfolio() {
   const [shapes, setShapes] = useState<Shape[]>([])
   const [holdIndicator, setHoldIndicator] = useState<HoldIndicator | null>(null)
 
-  const { tiltRef, isTouchDevice, motionSupported, motionActive, needsPermission, toggleMotion } = useDeviceTilt()
+  const {
+    tiltRef,
+    isTouchDevice,
+    motionSupported,
+    motionActive,
+    motionStatus,
+    statusMessage,
+    reducedMotion,
+    toggleMotion,
+  } = useDeviceTilt()
+
+  const heroTiltRef = useRef<HTMLDivElement>(null)
 
   const shapeIdRef = useRef(0)
   const shapeQueueRef = useRef<number[]>([])
@@ -104,6 +115,36 @@ export default function Portfolio() {
   }, [])
 
   useEffect(() => clearHold, [clearHold])
+
+  // Subtle 60fps GPU 3D parallax on the hero foreground so phone tilt & desktop cursor feel unmistakable
+  useEffect(() => {
+    if (reducedMotion) return
+    let rafId = 0
+    let curX = 0
+    let curY = 0
+
+    const animate = () => {
+      const target = tiltRef.current
+      curX += (target.x - curX) * 0.12
+      curY += (target.y - curY) * 0.12
+
+      if (heroTiltRef.current) {
+        if (Math.abs(curX) < 0.002 && Math.abs(curY) < 0.002) {
+          heroTiltRef.current.style.transform = ""
+        } else {
+          const rotY = curX * 7
+          const rotX = curY * 6
+          const tx = curX * 10
+          const ty = -curY * 8
+          heroTiltRef.current.style.transform = `perspective(900px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`
+        }
+      }
+      rafId = requestAnimationFrame(animate)
+    }
+
+    rafId = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(rafId)
+  }, [tiltRef, reducedMotion])
 
   const handleCanvasPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return
@@ -271,25 +312,46 @@ export default function Portfolio() {
             scrolled ? "opacity-0 scale-125" : "opacity-100 scale-100"
           }`}
         >
-          <TypingText onEasterEgg={handleEasterEgg} onExploreProjects={scrollToProjects} />
+          <div ref={heroTiltRef} className="w-full will-change-transform">
+            <TypingText onEasterEgg={handleEasterEgg} onExploreProjects={scrollToProjects} />
+          </div>
         </div>
 
         {/* Top-Left Device Tilt Pill (shown on mobile/touch devices with orientation support) */}
         {motionSupported && (
-          <div className="hero-interactive absolute top-5 left-4 sm:top-8 sm:left-8 z-50">
+          <div className="hero-interactive absolute top-5 left-4 sm:top-8 sm:left-8 z-50 flex flex-col items-start gap-2 max-w-[70vw]">
             <button
               type="button"
               onClick={toggleMotion}
               aria-pressed={motionActive}
               className={`inline-flex items-center gap-1.5 min-h-10 rounded-full px-3.5 text-xs font-mono border backdrop-blur-md transition-all active:scale-95 ${
-                motionActive
+                motionActive && motionStatus === "active"
                   ? "bg-primary/20 border-primary/50 text-primary"
-                  : "bg-background/60 border-primary/25 text-muted-foreground hover:text-primary"
+                  : motionStatus === "denied" || motionStatus === "insecure" || motionStatus === "no-sensor"
+                    ? "bg-destructive/15 border-destructive/40 text-destructive"
+                    : "bg-background/60 border-primary/25 text-muted-foreground hover:text-primary"
               }`}
             >
               <Compass className={`h-3.5 w-3.5 ${motionActive ? "animate-spin [animation-duration:8s]" : ""}`} />
-              <span>{motionActive ? "3D Tilt On" : needsPermission ? "Enable 3D Tilt" : "3D Tilt Off"}</span>
+              <span>
+                {motionActive
+                  ? motionStatus === "no-sensor"
+                    ? "No Gyro Signal"
+                    : "3D Tilt On"
+                  : motionStatus === "needs-permission"
+                    ? "Enable 3D Tilt"
+                    : motionStatus === "insecure"
+                      ? "Tilt Needs HTTPS"
+                      : motionStatus === "denied"
+                        ? "Tilt Blocked"
+                        : "3D Tilt Off"}
+              </span>
             </button>
+            {statusMessage && (
+              <p className="rounded-lg border border-border bg-background/85 px-2.5 py-1.5 text-[11px] text-muted-foreground backdrop-blur-md shadow-sm">
+                {statusMessage}
+              </p>
+            )}
           </div>
         )}
 

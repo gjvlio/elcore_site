@@ -17,16 +17,18 @@ export function MovingGrid({ theme, tiltRef }: MovingGridProps) {
   useFrame((state) => {
     const tilt = tiltRef?.current ?? { x: 0, y: 0 }
 
-    // Smooth camera parallax driven by phone gyroscope or desktop cursor
-    const targetCamX = tilt.x * 0.55
-    const targetCamY = tilt.y * 0.35
-    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, 0.06)
-    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, 0.06)
-    state.camera.lookAt(0, 0, 0)
+    // Responsive 3D camera parallax driven by phone gyroscope or desktop cursor
+    const targetCamX = tilt.x * 1.45
+    const targetCamY = tilt.y * 0.95
+    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetCamX, 0.1)
+    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetCamY, 0.1)
+    state.camera.lookAt(tilt.x * 0.3, tilt.y * 0.2, 0)
 
     if (gridRef.current) {
-      gridRef.current.position.x = Math.sin(state.clock.elapsedTime * 0.3) * 1 + tilt.x * 0.35
-      gridRef.current.rotation.z = THREE.MathUtils.lerp(gridRef.current.rotation.z, -tilt.x * 0.06, 0.06)
+      const targetX = Math.sin(state.clock.elapsedTime * 0.3) * 0.8 + tilt.x * 1.35
+      gridRef.current.position.x = THREE.MathUtils.lerp(gridRef.current.position.x, targetX, 0.1)
+      gridRef.current.rotation.z = THREE.MathUtils.lerp(gridRef.current.rotation.z, -tilt.x * 0.16, 0.1)
+      gridRef.current.rotation.x = THREE.MathUtils.lerp(gridRef.current.rotation.x, tilt.y * 0.12, 0.1)
     }
   })
 
@@ -43,7 +45,7 @@ export function MovingGrid({ theme, tiltRef }: MovingGridProps) {
       ref={gridRef}
       args={[50, 50, centerColor, gridColor]}
       position={[0, -2, -3]}
-      material-opacity={0.25}
+      material-opacity={0.32}
       material-transparent={true}
     />
   )
