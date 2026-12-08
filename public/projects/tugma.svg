@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0d151b"/>
+  <text x="48" y="64" font-family="ui-monospace, monospace" font-size="14" fill="#2dd4bf" letter-spacing="2">TUGMA // FASTAPI JOB-MATCHING &amp; CUSTOM ALGORITHMS</text>
+  <rect x="48" y="96" width="336" height="304" rx="14" fill="#112029" stroke="#1e3c4c"/>
+  <text x="72" y="132" font-family="ui-monospace, monospace" font-size="12" fill="#5eead4">VERSIONED REST API (/api/v1)</text>
+  <g font-family="ui-monospace, monospace" font-size="13">
+    <text x="72" y="172" fill="#34d399">POST</text><text x="122" y="172" fill="#e2e8f0">/auth/otp-verify</text>
+    <text x="72" y="206" fill="#60a5fa">GET </text><text x="122" y="206" fill="#e2e8f0">/jobs/match?tags=...</text>
+    <text x="72" y="240" fill="#34d399">POST</text><text x="122" y="240" fill="#e2e8f0">/applications</text>
+    <text x="72" y="274" fill="#fbbf24">PUT </text><text x="122" y="274" fill="#e2e8f0">/interviews/schedule</text>
+    <text x="72" y="308" fill="#60a5fa">GET </text><text x="122" y="308" fill="#e2e8f0">/notifications</text>
+    <text x="72" y="356" fill="#94a3b8">JWT Auth · Docker · Layered CRUD</text>
+  </g>
+
+  <rect x="412" y="96" width="340" height="304" rx="14" fill="#112029" stroke="#1e3c4c"/>
+  <text x="436" y="132" font-family="ui-monospace, monospace" font-size="12" fill="#5eead4">FROM-SCRATCH DATA STRUCTURES</text>
+  <rect x="436" y="156" width="292" height="92" rx="10" fill="#162b36"/>
+  <text x="456" y="186" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">Custom Hash Table</text>
+  <text x="456" y="212" font-family="ui-monospace, monospace" font-size="12" fill="#94a3b8">Collision handling · O(1) lookup</text>
+  <text x="456" y="232" font-family="ui-monospace, monospace" font-size="12" fill="#2dd4bf">app/algorithms/hashing.py</text>
+
+  <rect x="436" y="268" width="292" height="104" rx="10" fill="#162b36"/>
+  <text x="456" y="298" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">MergeSort Ranking</text>
+  <text x="456" y="324" font-family="ui-monospace, monospace" font-size="12" fill="#94a3b8">Applicant-employer tag scoring</text>
+  <text x="456" y="346" font-family="ui-monospace, monospace" font-size="12" fill="#2dd4bf">Benchmarked vs baselines</text>
+</svg>

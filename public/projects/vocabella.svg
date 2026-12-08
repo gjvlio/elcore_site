@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="vb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0d14"/>
+      <stop offset="100%" stop-color="#151326"/>
+    </linearGradient>
+    <linearGradient id="vb-glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#vb-bg)"/>
+  <g opacity="0.1" stroke="#a78bfa" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M200 0V450M400 0V450M600 0V450"/>
+  </g>
+  <text x="44" y="54" font-family="ui-monospace, monospace" font-size="13" fill="#c4b5fd" letter-spacing="2">VOCABELLA // HAND-CONTROLLED HARMONY &amp; VIDEO LOOPER</text>
+
+  <!-- Left Hand Root Grid -->
+  <rect x="44" y="80" width="212" height="232" rx="14" fill="#131625" stroke="#a78bfa" stroke-opacity="0.45"/>
+  <text x="62" y="108" font-family="ui-monospace, monospace" font-size="11" fill="#c4b5fd">LEFT HAND · ROOT GRID</text>
+  <g font-family="ui-monospace, monospace" font-size="13" text-anchor="middle">
+    <rect x="62" y="124" width="52" height="44" rx="8" fill="#1e2238"/><text x="88" y="151" fill="#cbd5e1">C</text>
+    <rect x="124" y="124" width="52" height="44" rx="8" fill="#1e2238"/><text x="150" y="151" fill="#cbd5e1">D</text>
+    <rect x="186" y="124" width="52" height="44" rx="8" fill="#1e2238"/><text x="212" y="151" fill="#cbd5e1">E</text>
+    <rect x="62" y="178" width="52" height="44" rx="8" fill="#6d28d9" stroke="#c4b5fd"/><text x="88" y="205" fill="#ffffff" font-weight="700">F</text>
+    <rect x="124" y="178" width="52" height="44" rx="8" fill="#1e2238"/><text x="150" y="205" fill="#cbd5e1">G</text>
+    <rect x="186" y="178" width="52" height="44" rx="8" fill="#1e2238"/><text x="212" y="205" fill="#cbd5e1">A</text>
+    <rect x="62" y="232" width="176" height="58" rx="8" fill="#181b2e"/>
+    <text x="150" y="258" fill="#a78bfa" font-size="11">MEDIAPIPE HAND TRACKING</text>
+    <text x="150" y="278" fill="#94a3b8" font-size="11">Pinch to lock · Fist to loop</text>
+  </g>
+
+  <!-- Center Active Chord + Video Layer Tiles -->
+  <rect x="280" y="80" width="240" height="232" rx="14" fill="#121c22" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="300" y="108" font-family="ui-monospace, monospace" font-size="11" fill="#6ee7b7">LIVE HARMONY ENGINE</text>
+  <text x="400" y="166" text-anchor="middle" font-family="ui-monospace, monospace" font-size="42" font-weight="800" fill="#ecfdf5">Fmaj7</text>
+  <text x="400" y="192" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#34d399">Web Audio Synth · Reverb · Wide</text>
+  <!-- Video loop slots -->
+  <g font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">
+    <rect x="300" y="216" width="94" height="36" rx="6" fill="#19332b" stroke="#34d399"/><text x="347" y="238" fill="#a7f3d0">LAYER 01 ●</text>
+    <rect x="406" y="216" width="94" height="36" rx="6" fill="#19332b" stroke="#34d399"/><text x="453" y="238" fill="#a7f3d0">LAYER 02 ●</text>
+    <rect x="300" y="260" width="94" height="36" rx="6" fill="#1c2333" stroke="#475569"/><text x="347" y="282" fill="#94a3b8">LAYER 03</text>
+    <rect x="406" y="260" width="94" height="36" rx="6" fill="#1c2333" stroke="#475569"/><text x="453" y="282" fill="#94a3b8">EXPORT MP4</text>
+  </g>
+
+  <!-- Right Hand Quality Grid -->
+  <rect x="544" y="80" width="212" height="232" rx="14" fill="#131625" stroke="#a78bfa" stroke-opacity="0.45"/>
+  <text x="562" y="108" font-family="ui-monospace, monospace" font-size="11" fill="#c4b5fd">RIGHT HAND · QUALITY</text>
+  <g font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">
+    <rect x="562" y="124" width="84" height="44" rx="8" fill="#1e2238"/><text x="604" y="151" fill="#cbd5e1">maj</text>
+    <rect x="656" y="124" width="84" height="44" rx="8" fill="#1e2238"/><text x="698" y="151" fill="#cbd5e1">min</text>
+    <rect x="562" y="178" width="84" height="44" rx="8" fill="#059669" stroke="#6ee7b7"/><text x="604" y="205" fill="#ffffff" font-weight="700">maj7</text>
+    <rect x="656" y="178" width="84" height="44" rx="8" fill="#1e2238"/><text x="698" y="205" fill="#cbd5e1">min7</text>
+    <rect x="562" y="232" width="178" height="58" rx="8" fill="#181b2e"/>
+    <text x="651" y="258" fill="#6ee7b7" font-size="11">5 REAL-TIME SYNTH FX</text>
+    <text x="651" y="278" fill="#94a3b8" font-size="11">Soft · Reverb · Sustain · Wide</text>
+  </g>
+
+  <!-- Footer bar -->
+  <rect x="44" y="346" width="712" height="62" rx="12" fill="#121422" stroke="#2c294a"/>
+  <text x="68" y="382" font-family="ui-monospace, monospace" font-size="13" fill="#e2e8f0">Next.js 16 · TypeScript · MediaPipe Tasks Vision · Web Audio API · Canvas</text>
+</svg>

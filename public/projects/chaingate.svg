@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="cg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1512"/>
+      <stop offset="100%" stop-color="#11241c"/>
+    </linearGradient>
+    <linearGradient id="cg-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cg-bg)"/>
+  <g opacity="0.12" stroke="#34d399" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M160 0V450M320 0V450M480 0V450M640 0V450"/>
+  </g>
+  <text x="48" y="64" font-family="ui-monospace, monospace" font-size="14" fill="#34d399" letter-spacing="2">CHAINGATE // OAUTH 2.0 + SIWE + AI SECURITY</text>
+  <rect x="48" y="96" width="196" height="148" rx="14" fill="#0f211a" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="68" y="130" font-family="ui-monospace, monospace" font-size="12" fill="#6ee7b7">01 · WALLET AUTH</text>
+  <text x="68" y="160" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ecfdf5">Ethereum SIWE</text>
+  <text x="68" y="186" font-family="ui-monospace, monospace" font-size="12" fill="#9ca3af">Nonce challenge</text>
+  <text x="68" y="206" font-family="ui-monospace, monospace" font-size="12" fill="#9ca3af">ECDSA signature</text>
+  <text x="68" y="226" font-family="ui-monospace, monospace" font-size="12" fill="#34d399">0 passwords stored</text>
+
+  <path d="M244 170H300" stroke="url(#cg-accent)" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <polygon points="300,164 312,170 300,176" fill="#22d3ee"/>
+
+  <rect x="312" y="96" width="196" height="148" rx="14" fill="#0f211a" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="332" y="130" font-family="ui-monospace, monospace" font-size="12" fill="#67e8f9">02 · AI GUARD</text>
+  <text x="332" y="160" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ecfdf5">Threat Engine</text>
+  <text x="332" y="186" font-family="ui-monospace, monospace" font-size="12" fill="#9ca3af">Bot &amp; replay check</text>
+  <text x="332" y="206" font-family="ui-monospace, monospace" font-size="12" fill="#9ca3af">Redis rate limits</text>
+  <text x="332" y="226" font-family="ui-monospace, monospace" font-size="12" fill="#22d3ee">Risk score: 0.04</text>
+
+  <path d="M508 170H564" stroke="url(#cg-accent)" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <polygon points="564,164 576,170 564,176" fill="#34d399"/>
+
+  <rect x="576" y="96" width="176" height="148" rx="14" fill="#0f211a" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="596" y="130" font-family="ui-monospace, monospace" font-size="12" fill="#6ee7b7">03 · OAUTH 2.0</text>
+  <text x="596" y="160" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ecfdf5">JWT Token</text>
+  <text x="596" y="186" font-family="ui-monospace, monospace" font-size="12" fill="#9ca3af">Auth code grant</text>
+  <text x="596" y="206" font-family="ui-monospace, monospace" font-size="12" fill="#9ca3af">Client scopes</text>
+  <text x="596" y="226" font-family="ui-monospace, monospace" font-size="12" fill="#34d399">200 OK · Verified</text>
+
+  <rect x="48" y="280" width="704" height="122" rx="14" fill="#0b1a14" stroke="#1f3b2f" stroke-width="1.5"/>
+  <text x="72" y="312" font-family="ui-monospace, monospace" font-size="12" fill="#6ee7b7">LIVE TELEMETRY STREAM · DEVELOPER DASHBOARD</text>
+  <rect x="72" y="330" width="196" height="50" rx="8" fill="#12271f"/>
+  <text x="88" y="352" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">AUTH FLOW</text>
+  <text x="88" y="370" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#34d399">SIWE → OAuth 2.0</text>
+
+  <rect x="288" y="330" width="212" height="50" rx="8" fill="#12271f"/>
+  <text x="304" y="352" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">DATA LAYER</text>
+  <text x="304" y="370" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#67e8f9">Supabase + Redis</text>
+
+  <rect x="520" y="330" width="208" height="50" rx="8" fill="#12271f"/>
+  <text x="536" y="352" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">STACK</text>
+  <text x="536" y="370" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#ecfdf5">TypeScript · Node.js</text>
+</svg>

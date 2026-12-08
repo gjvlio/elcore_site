@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0d1411"/>
+  <rect x="44" y="40" width="440" height="370" rx="14" fill="#111d18" stroke="#2c5540" stroke-width="1.5"/>
+  <text x="68" y="76" font-family="ui-monospace, monospace" font-size="13" fill="#4ade80">discrete_math.setra</text>
+  <line x1="44" y1="94" x2="484" y2="94" stroke="#1e3a2c" stroke-width="1"/>
+  <g font-family="ui-monospace, monospace" font-size="14">
+    <text x="68" y="132" fill="#86efac">set&lt;Int&gt;</text><text x="148" y="132" fill="#e5e7eb"> A = {1, 2, 3, 4};</text>
+    <text x="68" y="162" fill="#86efac">set&lt;Int&gt;</text><text x="148" y="162" fill="#e5e7eb"> B = {3, 4, 5, 6};</text>
+    <text x="68" y="204" fill="#67e8f9">let</text><text x="102" y="204" fill="#e5e7eb"> U = A </text><text x="164" y="204" fill="#fbbf24">union</text><text x="214" y="204" fill="#e5e7eb"> B;</text>
+    <text x="68" y="234" fill="#67e8f9">let</text><text x="102" y="234" fill="#e5e7eb"> I = A </text><text x="164" y="234" fill="#fbbf24">intersect</text><text x="248" y="234" fill="#e5e7eb"> B;</text>
+    <text x="68" y="264" fill="#67e8f9">let</text><text x="102" y="264" fill="#e5e7eb"> P = </text><text x="146" y="264" fill="#fbbf24">powerset</text><text x="220" y="264" fill="#e5e7eb">(I);</text>
+    <text x="68" y="306" fill="#86efac">graph&lt;Str&gt;</text><text x="164" y="306" fill="#e5e7eb"> G = edges([&quot;a&quot;-&gt;&quot;b&quot;, &quot;b&quot;-&gt;&quot;c&quot;]);</text>
+    <text x="68" y="336" fill="#67e8f9">assert</text><text x="128" y="336" fill="#e5e7eb"> I </text><text x="150" y="336" fill="#fbbf24">subseteq</text><text x="224" y="336" fill="#e5e7eb"> U;</text>
+    <text x="68" y="366" fill="#67e8f9">print</text><text x="118" y="366" fill="#e5e7eb">(G.</text><text x="144" y="366" fill="#fbbf24">bfs</text><text x="174" y="366" fill="#e5e7eb">(&quot;a&quot;));</text>
+  </g>
+
+  <rect x="508" y="40" width="248" height="172" rx="14" fill="#111d18" stroke="#2c5540" stroke-width="1.5"/>
+  <text x="530" y="74" font-family="ui-monospace, monospace" font-size="12" fill="#4ade80">COMPILER PIPELINE</text>
+  <g font-family="ui-monospace, monospace" font-size="13" fill="#e5e7eb">
+    <text x="530" y="108">▸ Lexer &amp; Tokens</text>
+    <text x="530" y="136">▸ Recursive AST Parser</text>
+    <text x="530" y="164">▸ Static Type Checker</text>
+    <text x="530" y="192">▸ Immutable Evaluator</text>
+  </g>
+
+  <rect x="508" y="232" width="248" height="178" rx="14" fill="#111d18" stroke="#2c5540" stroke-width="1.5"/>
+  <text x="530" y="266" font-family="ui-monospace, monospace" font-size="12" fill="#67e8f9">DISCRETE GRAPH / SETS</text>
+  <circle cx="585" cy="322" r="24" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+  <text x="585" y="327" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" fill="#ecfdf5">a</text>
+  <line x1="609" y1="322" x2="653" y2="306" stroke="#4ade80" stroke-width="2"/>
+  <line x1="609" y1="322" x2="653" y2="352" stroke="#67e8f9" stroke-width="2"/>
+  <circle cx="677" cy="300" r="22" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>
+  <text x="677" y="305" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" fill="#ecfdf5">b</text>
+  <circle cx="677" cy="358" r="22" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+  <text x="677" y="363" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" fill="#ecfdf5">c</text>
+</svg>

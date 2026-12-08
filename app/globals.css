@@ -194,3 +194,12 @@
     animation: none;
   }
 }
+
+/* Hide scrollbars cleanly for horizontal touch filter strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

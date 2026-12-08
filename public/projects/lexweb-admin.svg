@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#11161d"/>
+  <rect x="0" y="0" width="180" height="450" fill="#171f29"/>
+  <rect x="180" y="0" width="620" height="58" fill="#151c26" stroke="#243040"/>
+  <text x="28" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f97316">LexWeb</text>
+  <text x="208" y="35" font-family="ui-monospace, monospace" font-size="13" fill="#94a3b8">ADMIN PORTAL // LEXMEET MANAGEMENT</text>
+  <g fill="#263345">
+    <rect x="20" y="80" width="140" height="32" rx="8" fill="#f97316" fill-opacity="0.18" stroke="#f97316" stroke-opacity="0.5"/>
+    <rect x="20" y="124" width="140" height="30" rx="8"/>
+    <rect x="20" y="164" width="140" height="30" rx="8"/>
+    <rect x="20" y="204" width="140" height="30" rx="8"/>
+  </g>
+  <text x="34" y="101" font-family="system-ui, sans-serif" font-size="13" fill="#fdba74">Dashboard</text>
+  <text x="34" y="144" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Lawyers</text>
+  <text x="34" y="184" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Consultations</text>
+  <text x="34" y="224" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Analytics</text>
+
+  <rect x="208" y="84" width="174" height="92" rx="12" fill="#1a2432" stroke="#2c3c52"/>
+  <text x="226" y="114" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">STACK</text>
+  <text x="226" y="146" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">React 18 + Vite</text>
+
+  <rect x="402" y="84" width="174" height="92" rx="12" fill="#1a2432" stroke="#2c3c52"/>
+  <text x="420" y="114" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">ROUTING</text>
+  <text x="420" y="146" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#fb923c">React Router v6</text>
+
+  <rect x="596" y="84" width="176" height="92" rx="12" fill="#1a2432" stroke="#2c3c52"/>
+  <text x="614" y="114" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">DEPLOY</text>
+  <text x="614" y="146" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#34d399">Live on Vercel</text>
+
+  <rect x="208" y="200" width="564" height="216" rx="12" fill="#1a2432" stroke="#2c3c52"/>
+  <text x="232" y="232" font-family="ui-monospace, monospace" font-size="12" fill="#cbd5e1">OPERATIONAL METRICS &amp; ROLE CONTROLS</text>
+  <rect x="232" y="256" width="516" height="36" rx="6" fill="#233042"/>
+  <rect x="232" y="304" width="516" height="36" rx="6" fill="#202c3d"/>
+  <rect x="232" y="352" width="516" height="36" rx="6" fill="#233042"/>
+</svg>

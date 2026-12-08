@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="ds-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1320"/>
+      <stop offset="100%" stop-color="#0f1e2e"/>
+    </linearGradient>
+    <linearGradient id="ds-cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#ds-bg)"/>
+  <g opacity="0.1" stroke="#38bdf8" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M200 0V450M400 0V450M600 0V450"/>
+  </g>
+  <text x="44" y="54" font-family="ui-monospace, monospace" font-size="13" fill="#38bdf8" letter-spacing="2">DEEPSENTINEL // TRI-MODAL DEEPFAKE FORENSICS (BSCS THESIS)</text>
+
+  <!-- 3 Modality Encoders -->
+  <rect x="44" y="80" width="214" height="68" rx="10" fill="#132238" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="62" y="108" font-family="ui-monospace, monospace" font-size="11" fill="#7dd3fc">ACOUSTIC PROSODY</text>
+  <text x="62" y="132" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#f0f9ff">Wav2Vec 2.0</text>
+
+  <rect x="44" y="164" width="214" height="68" rx="10" fill="#132238" stroke="#a78bfa" stroke-opacity="0.45"/>
+  <text x="62" y="192" font-family="ui-monospace, monospace" font-size="11" fill="#c4b5fd">LINGUISTIC SEMANTICS</text>
+  <text x="62" y="216" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#f0f9ff">Whisper + BERT</text>
+
+  <rect x="44" y="248" width="214" height="68" rx="10" fill="#132238" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="62" y="276" font-family="ui-monospace, monospace" font-size="11" fill="#6ee7b7">FACIAL EXPRESSIONS</text>
+  <text x="62" y="300" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#f0f9ff">ViT-Base + GRU</text>
+
+  <!-- Connecting lines -->
+  <path d="M258 114H296V198H326M258 198H326M258 282H296V198" fill="none" stroke="url(#ds-cyan)" stroke-width="2"/>
+
+  <!-- Fusion Bottleneck -->
+  <rect x="326" y="110" width="212" height="176" rx="14" fill="#11273b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="346" y="142" font-family="ui-monospace, monospace" font-size="11" fill="#38bdf8">299-D HYBRID FUSION</text>
+  <text x="346" y="172" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#ecfeff">Compact Bilinear</text>
+  <text x="346" y="194" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#ecfeff">Pooling (CBP)</text>
+  <text x="346" y="224" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">▸ Emotion Mismatch Δ</text>
+  <text x="346" y="246" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">▸ Co-Occurrence 36-D</text>
+  <text x="346" y="268" font-family="ui-monospace, monospace" font-size="11" fill="#fde047">▸ Sarcasm Safeguard</text>
+
+  <path d="M538 198H574" stroke="#34d399" stroke-width="2.5"/>
+  <polygon points="574,192 586,198 574,204" fill="#34d399"/>
+
+  <!-- Metrics Output Card -->
+  <rect x="586" y="80" width="170" height="236" rx="14" fill="#0f2422" stroke="#34d399" stroke-width="1.5"/>
+  <text x="606" y="112" font-family="ui-monospace, monospace" font-size="11" fill="#6ee7b7">FAKEAVCELEB v1.2</text>
+  <text x="606" y="156" font-family="ui-monospace, monospace" font-size="30" font-weight="800" fill="#34d399">0.8749</text>
+  <text x="606" y="176" font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">ROC-AUC (N = 700)</text>
+  <line x1="606" y1="196" x2="736" y2="196" stroke="#1e4439"/>
+  <text x="606" y="226" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#38bdf8">97.10%</text>
+  <text x="606" y="246" font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">FSGAN-Wav2Lip</text>
+  <text x="606" y="276" font-family="ui-monospace, monospace" font-size="11" fill="#fde047">100% Bootstrap Win</text>
+  <text x="606" y="294" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">vs. ACE-Net (B=2000)</text>
+
+  <!-- Footer bar -->
+  <rect x="44" y="346" width="712" height="62" rx="12" fill="#101c2d" stroke="#1e3550"/>
+  <text x="68" y="382" font-family="ui-monospace, monospace" font-size="13" fill="#cbd5e1">PyTorch · Hugging Face · OpenCV · 5-Tier Forensic Confidence Spectrum</text>
+</svg>

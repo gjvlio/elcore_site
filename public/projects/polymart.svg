@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#161113"/>
+  <text x="48" y="64" font-family="ui-monospace, monospace" font-size="14" fill="#fb7185" letter-spacing="2">POLYMART // PUP STUDENT MARKETPLACE · JAVA SWING + SQLITE</text>
+  <rect x="48" y="96" width="224" height="304" rx="14" fill="#21181c" stroke="#4a2834"/>
+  <text x="72" y="136" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffe4e6">Buyer &amp; Seller</text>
+  <text x="72" y="162" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#fb7185">Desktop Portals</text>
+  <g font-family="ui-monospace, monospace" font-size="12" fill="#d1d5db">
+    <text x="72" y="208">▸ Auth &amp; User Sessions</text>
+    <text x="72" y="238">▸ Listings &amp; Receipts</text>
+    <text x="72" y="268">▸ Campus Meetup Pins</text>
+    <text x="72" y="298">▸ JCalendar Timeslots</text>
+    <text x="72" y="328">▸ SQLite via JDBC</text>
+  </g>
+  <rect x="296" y="96" width="456" height="142" rx="14" fill="#21181c" stroke="#4a2834"/>
+  <text x="320" y="132" font-family="ui-monospace, monospace" font-size="12" fill="#fda4af">CAMPUS MEETUP SCHEDULING</text>
+  <rect x="320" y="152" width="196" height="62" rx="8" fill="#2e1f26"/>
+  <text x="336" y="178" font-family="ui-monospace, monospace" font-size="12" fill="#ffe4e6">PUP Lagoon · East Wing</text>
+  <text x="336" y="198" font-family="ui-monospace, monospace" font-size="11" fill="#fb7185">Pinned meetup location</text>
+  <rect x="532" y="152" width="196" height="62" rx="8" fill="#2e1f26"/>
+  <text x="548" y="178" font-family="ui-monospace, monospace" font-size="12" fill="#ffe4e6">Slot · 14:00 – 15:00</text>
+  <text x="548" y="198" font-family="ui-monospace, monospace" font-size="11" fill="#34d399">Seller availability synced</text>
+
+  <rect x="296" y="258" width="456" height="142" rx="14" fill="#21181c" stroke="#4a2834"/>
+  <text x="320" y="294" font-family="ui-monospace, monospace" font-size="12" fill="#fda4af">ARCHITECTURE &amp; TEAM LEADERSHIP</text>
+  <text x="320" y="328" font-family="ui-monospace, monospace" font-size="13" fill="#e5e7eb">Sub-team Lead (Polyrangers) · Java · Swing · sqlite-jdbc</text>
+  <text x="320" y="356" font-family="ui-monospace, monospace" font-size="13" fill="#9ca3af">Persisted users, listings, orders &amp; meetup schedules locally</text>
+</svg>

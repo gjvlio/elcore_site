@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#121218"/>
+  <text x="48" y="64" font-family="ui-monospace, monospace" font-size="14" fill="#f59e0b" letter-spacing="2">MOVIEBOX // NORMALIZED MYSQL SCHEMA &amp; REPOSITORY DAL</text>
+  <g font-family="ui-monospace, monospace" font-size="12">
+    <rect x="48" y="100" width="200" height="136" rx="10" fill="#1b1c26" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="66" y="128" fill="#fbbf24" font-weight="700">MOVIES</text>
+    <text x="66" y="156" fill="#cbd5e1">PK movie_id</text>
+    <text x="66" y="178" fill="#94a3b8">title · release_yr</text>
+    <text x="66" y="200" fill="#94a3b8">avg_rating (trigger)</text>
+
+    <rect x="300" y="100" width="200" height="136" rx="10" fill="#1b1c26" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="318" y="128" fill="#34d399" font-weight="700">REVIEWS</text>
+    <text x="318" y="156" fill="#cbd5e1">PK review_id</text>
+    <text x="318" y="178" fill="#94a3b8">FK user_id · movie_id</text>
+    <text x="318" y="200" fill="#94a3b8">score · body · created</text>
+
+    <rect x="552" y="100" width="200" height="136" rx="10" fill="#1b1c26" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <text x="570" y="128" fill="#60a5fa" font-weight="700">SOUNDTRACKS</text>
+    <text x="570" y="156" fill="#cbd5e1">PK album_id</text>
+    <text x="570" y="178" fill="#94a3b8">FK movie_id · composer</text>
+    <text x="570" y="200" fill="#94a3b8">track_count · label</text>
+
+    <line x1="248" y1="168" x2="300" y2="168" stroke="#fbbf24" stroke-width="2"/>
+    <line x1="500" y1="168" x2="552" y2="168" stroke="#60a5fa" stroke-width="2"/>
+  </g>
+  <rect x="48" y="274" width="704" height="128" rx="12" fill="#171822" stroke="#2c2f42"/>
+  <text x="72" y="308" font-family="ui-monospace, monospace" font-size="13" fill="#34d399">REPOSITORY PATTERN DAL · SQL TRIGGERS · EXPRESS API</text>
+  <text x="72" y="340" font-family="ui-monospace, monospace" font-size="13" fill="#94a3b8">▸ 3NF ERD/EERD across films, albums, people, genres, users &amp; RBAC roles</text>
+  <text x="72" y="368" font-family="ui-monospace, monospace" font-size="13" fill="#94a3b8">▸ Automated SQL triggers + cached per-entity repositories for Node.js</text>
+</svg>
