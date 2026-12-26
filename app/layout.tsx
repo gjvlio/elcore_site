@@ -8,10 +8,32 @@ import "./globals.css"
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://elcore-site.vercel.app"
+
 export const metadata: Metadata = {
-  title: "elcore. - Geuel John Rivera",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "elcore. - Geuel John Rivera",
+    template: "%s | elcore.",
+  },
   description:
     "Portfolio of Geuel John Rivera (elcore) — BSCS student at PUP building AI/ML & Computer Vision systems, custom languages, and full-stack web apps.",
+  authors: [{ name: "Geuel John Rivera" }],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "elcore.",
+    title: "elcore. - Geuel John Rivera",
+    description:
+      "BSCS student at PUP building AI/ML & Computer Vision systems, custom languages, and full-stack web apps.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "elcore. - Geuel John Rivera",
+    description:
+      "BSCS student at PUP building AI/ML & Computer Vision systems, custom languages, and full-stack web apps.",
+  },
 }
 
 export const viewport: Viewport = {

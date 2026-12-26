@@ -4,10 +4,8 @@ import type React from "react"
 import { useEffect, useState, useRef, useCallback } from "react"
 import { useTheme } from "next-themes"
 import { Compass, Hand, MousePointerClick } from "lucide-react"
-import { Canvas } from "@react-three/fiber"
 import { TypingText } from "@/components/typing-text"
-import { GeometricShapes, type Shape } from "@/components/geometric-shapes"
-import { MovingGrid } from "@/components/moving-grid"
+import { AsciiHeroCanvas, type AsciiCapybara, type AsciiRipple } from "@/components/ascii-hero-canvas"
 import { Navigation } from "@/components/navigation"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { TechStackSection } from "@/components/tech-stack-section"
@@ -16,8 +14,7 @@ import { ContactSection } from "@/components/contact-section"
 import { useDeviceTilt } from "@/hooks/use-device-tilt"
 
 const HOLD_DURATION_MS = 500
-const MOVE_CANCEL_PX = 12
-const MAX_SHAPES = 6
+const MOVE_CANCEL_PX = 14
 
 interface HoldIndicator {
   x: number
@@ -39,7 +36,6 @@ export default function Portfolio() {
   const { resolvedTheme } = useTheme()
   const theme = resolvedTheme === "light" ? "light" : "dark"
   const [scrolled, setScrolled] = useState(false)
-  const [shapes, setShapes] = useState<Shape[]>([])
   const [holdIndicator, setHoldIndicator] = useState<HoldIndicator | null>(null)
 
   const {
@@ -54,9 +50,10 @@ export default function Portfolio() {
   } = useDeviceTilt()
 
   const heroTiltRef = useRef<HTMLDivElement>(null)
+  const ripplesRef = useRef<AsciiRipple[]>([])
+  const capybarasRef = useRef<AsciiCapybara[]>([])
+  const capyIdRef = useRef(0)
 
-  const shapeIdRef = useRef(0)
-  const shapeQueueRef = useRef<number[]>([])
   const activePointerRef = useRef<{
     id: number
     startTime: number
@@ -77,33 +74,28 @@ export default function Portfolio() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const spawnShape = useCallback((x: number, y: number, isCapybara: boolean) => {
-    const newShapeId = shapeIdRef.current++
-
-    if (shapeQueueRef.current.length >= MAX_SHAPES) {
-      const oldestId = shapeQueueRef.current.shift()
-      if (oldestId !== undefined) {
-        setShapes((prev) => prev.filter((s) => s.id !== oldestId))
-      }
+  const triggerRipple = useCallback((normX: number, normY: number, strong = false) => {
+    ripplesRef.current.push({
+      x: normX,
+      y: normY,
+      startTime: performance.now(),
+      strong,
+    })
+    if (ripplesRef.current.length > 6) {
+      ripplesRef.current.shift()
     }
+  }, [])
 
-    shapeQueueRef.current.push(newShapeId)
-
-    setShapes((prev) => [
-      ...prev,
-      {
-        id: newShapeId,
-        x,
-        y,
-        type: Math.floor(Math.random() * 5),
-        isCapybara,
-      },
-    ])
-
-    setTimeout(() => {
-      setShapes((prev) => prev.filter((s) => s.id !== newShapeId))
-      shapeQueueRef.current = shapeQueueRef.current.filter((id) => id !== newShapeId)
-    }, 60000)
+  const spawnCapybara = useCallback((normX: number, normY: number) => {
+    capybarasRef.current.push({
+      id: capyIdRef.current++,
+      x: Math.max(0.08, Math.min(0.92, normX)),
+      y: Math.max(0.12, Math.min(0.84, normY)),
+      startTime: performance.now(),
+    })
+    if (capybarasRef.current.length > 6) {
+      capybarasRef.current.shift()
+    }
   }, [])
 
   const clearHold = useCallback(() => {
@@ -116,7 +108,7 @@ export default function Portfolio() {
 
   useEffect(() => clearHold, [clearHold])
 
-  // Subtle 60fps GPU 3D parallax on the hero foreground so phone tilt & desktop cursor feel unmistakable
+  // Subtle GPU 3D tilt on hero foreground card (pauses automatically when scrolled past hero)
   useEffect(() => {
     if (reducedMotion) return
     let rafId = 0
@@ -124,22 +116,24 @@ export default function Portfolio() {
     let curY = 0
 
     const animate = () => {
+      rafId = requestAnimationFrame(animate)
+      if (window.scrollY > window.innerHeight * 0.9 || document.hidden) return
+
       const target = tiltRef.current
-      curX += (target.x - curX) * 0.12
-      curY += (target.y - curY) * 0.12
+      curX += (target.x - curX) * 0.1
+      curY += (target.y - curY) * 0.1
 
       if (heroTiltRef.current) {
         if (Math.abs(curX) < 0.002 && Math.abs(curY) < 0.002) {
           heroTiltRef.current.style.transform = ""
         } else {
-          const rotY = curX * 7
-          const rotX = curY * 6
-          const tx = curX * 10
-          const ty = -curY * 8
+          const rotY = curX * 6
+          const rotX = curY * 5
+          const tx = curX * 8
+          const ty = -curY * 6
           heroTiltRef.current.style.transform = `perspective(900px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`
         }
       }
-      rafId = requestAnimationFrame(animate)
     }
 
     rafId = requestAnimationFrame(animate)
@@ -151,8 +145,8 @@ export default function Portfolio() {
     if ((e.target as HTMLElement).closest(".hero-interactive")) return
 
     const rect = e.currentTarget.getBoundingClientRect()
-    const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1
-    const normY = -((e.clientY - rect.top) / rect.height) * 2 + 1
+    const normX = e.clientX / Math.max(1, window.innerWidth)
+    const normY = e.clientY / Math.max(1, window.innerHeight)
     const startTime = performance.now()
 
     activePointerRef.current = {
@@ -181,7 +175,8 @@ export default function Portfolio() {
 
       if (elapsed >= HOLD_DURATION_MS) {
         current.spawnedByHold = true
-        spawnShape(current.normX, current.normY, true)
+        triggerRipple(current.normX, current.normY, true)
+        spawnCapybara(current.normX, current.normY)
         vibrate([18, 28, 35])
         clearHold()
         activePointerRef.current = null
@@ -199,7 +194,6 @@ export default function Portfolio() {
     if (!current || current.id !== e.pointerId) return
 
     const dist = Math.hypot(e.clientX - current.clientX, e.clientY - current.clientY)
-    // User is scrolling/swiping — cancel tap/hold cleanly so touch scrolling stays natural
     if (dist > MOVE_CANCEL_PX) {
       clearHold()
       activePointerRef.current = null
@@ -212,7 +206,7 @@ export default function Portfolio() {
 
     clearHold()
     if (!current.spawnedByHold) {
-      spawnShape(current.normX, current.normY, false)
+      triggerRipple(current.normX, current.normY, false)
       vibrate(10)
     }
     activePointerRef.current = null
@@ -225,16 +219,21 @@ export default function Portfolio() {
 
   const handleEasterEgg = (centerX: number, centerY: number) => {
     vibrate([15, 25, 25, 25, 40])
-    const burstCount = isTouchDevice ? 6 : 8
+    const cx = (centerX + 1) / 2
+    const cy = (1 - centerY) / 2
 
+    triggerRipple(cx, cy, true)
+    const burstCount = isTouchDevice ? 4 : 6
     for (let i = 0; i < burstCount; i++) {
       setTimeout(() => {
         const angle = (i / burstCount) * Math.PI * 2
-        const radius = isTouchDevice ? 0.35 + Math.random() * 0.25 : 0.4 + Math.random() * 0.3
-        const x = Math.max(-0.85, Math.min(0.85, centerX + Math.cos(angle) * radius))
-        const y = Math.max(-0.75, Math.min(0.75, centerY + Math.sin(angle) * radius))
-        spawnShape(x, y, true)
-      }, i * 95)
+        const rx = isTouchDevice ? 0.28 : 0.24
+        const ry = isTouchDevice ? 0.22 : 0.26
+        const nx = cx + Math.cos(angle) * rx
+        const ny = cy + Math.sin(angle) * ry
+        spawnCapybara(nx, ny)
+        triggerRipple(nx, ny, false)
+      }, i * 110)
     }
   }
 
@@ -247,8 +246,16 @@ export default function Portfolio() {
 
   return (
     <main className="relative">
-      {/* Hero Section with 3D Canvas — uses 100dvh so mobile browser toolbars never clip controls */}
-      <section className="relative h-[100dvh] min-h-[580px] w-full overflow-hidden">
+      {/* Full-Page Interactive ASCII Backdrop — seamlessly fades to subtle ambient after the hero */}
+      <AsciiHeroCanvas
+        theme={theme}
+        tiltRef={tiltRef}
+        ripplesRef={ripplesRef}
+        capybarasRef={capybarasRef}
+      />
+
+      {/* Hero Section */}
+      <section className="relative z-10 h-[100dvh] min-h-[580px] w-full overflow-hidden">
         <div
           className="absolute inset-0 touch-pan-y select-none"
           onPointerDown={handleCanvasPointerDown}
@@ -261,18 +268,13 @@ export default function Portfolio() {
             }
           }}
         >
-          <Canvas
-            dpr={[1, 2]}
-            camera={{ position: [0, 0, 5], fov: 75 }}
-            gl={{ antialias: true, powerPreference: "high-performance" }}
-          >
-            <ambientLight intensity={0.55} />
-            <pointLight position={[10, 10, 10]} intensity={1} />
-            <MovingGrid theme={theme} tiltRef={tiltRef} />
-            <GeometricShapes shapes={shapes} theme={theme} />
-          </Canvas>
+          {/* Soft center radial vignette so hero typography stays razor-sharp over live ASCII */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(250,244,236,0.76)_0%,rgba(250,244,236,0.28)_48%,transparent_76%)] dark:bg-[radial-gradient(circle_at_50%_48%,rgba(7,16,12,0.7)_0%,rgba(7,16,12,0.22)_48%,transparent_76%)]"
+          />
 
-          {/* Visual hold-to-spawn capybara charge ring */}
+          {/* Visual hold-to-spawn ASCII capybara charge ring */}
           {holdIndicator && (
             <div
               className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
@@ -309,7 +311,7 @@ export default function Portfolio() {
         {/* Center Hero Content */}
         <div
           className={`hero-interactive absolute inset-0 flex items-center justify-center transition-all duration-700 pointer-events-none pb-16 sm:pb-8 ${
-            scrolled ? "opacity-0 scale-125" : "opacity-100 scale-100"
+            scrolled ? "opacity-0 scale-110" : "opacity-100 scale-100"
           }`}
         >
           <div ref={heroTiltRef} className="w-full will-change-transform">
@@ -317,14 +319,14 @@ export default function Portfolio() {
           </div>
         </div>
 
-        {/* Top-Left Device Tilt Pill (shown on mobile/touch devices with orientation support) */}
+        {/* Top-Left Mobile Tilt Pill (only shown on touch devices supporting gyro) */}
         {motionSupported && (
           <div className="hero-interactive absolute top-5 left-4 sm:top-8 sm:left-8 z-50 flex flex-col items-start gap-2 max-w-[70vw]">
             <button
               type="button"
               onClick={toggleMotion}
               aria-pressed={motionActive}
-              className={`inline-flex items-center gap-1.5 min-h-10 rounded-full px-3.5 text-xs font-mono border backdrop-blur-md transition-all active:scale-95 ${
+              className={`inline-flex items-center gap-1.5 min-h-10 rounded-full px-3.5 text-xs font-mono border backdrop-blur-md backdrop-saturate-180 transition-all active:scale-95 ${
                 motionActive && motionStatus === "active"
                   ? "bg-primary/20 border-primary/50 text-primary"
                   : motionStatus === "denied" || motionStatus === "insecure" || motionStatus === "no-sensor"
@@ -337,14 +339,14 @@ export default function Portfolio() {
                 {motionActive
                   ? motionStatus === "no-sensor"
                     ? "No Gyro Signal"
-                    : "3D Tilt On"
+                    : "Tilt On"
                   : motionStatus === "needs-permission"
-                    ? "Enable 3D Tilt"
+                    ? "Enable Tilt"
                     : motionStatus === "insecure"
                       ? "Tilt Needs HTTPS"
                       : motionStatus === "denied"
                         ? "Tilt Blocked"
-                        : "3D Tilt Off"}
+                        : "Tilt Off"}
               </span>
             </button>
             {statusMessage && (
@@ -360,21 +362,21 @@ export default function Portfolio() {
           <ThemeToggle />
         </div>
 
-        {/* Non-overlapping Bottom HUD (scroll cue + adaptive touch/mouse easter-egg hint) */}
+        {/* Bottom HUD */}
         <div
           className={`pointer-events-none absolute inset-x-0 bottom-5 sm:bottom-8 z-40 flex flex-col items-center gap-3 px-4 transition-opacity duration-500 ${
             scrolled ? "opacity-0" : "opacity-100"
           }`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/60 px-3.5 py-1.5 text-[11px] sm:text-xs text-muted-foreground backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/65 px-3.5 py-1.5 text-[11px] sm:text-xs font-mono text-muted-foreground backdrop-blur-md backdrop-saturate-180">
             {isTouchDevice ? (
               <Hand className="h-3.5 w-3.5 shrink-0 text-primary animate-pulse" />
             ) : (
               <MousePointerClick className="h-3.5 w-3.5 shrink-0 text-primary animate-pulse" />
             )}
             <span>
-              {isTouchDevice ? "tap anywhere, hold" : "click anywhere, hold"}{" "}
-              <span className="text-primary">(or tap &ldquo;e&rdquo;)</span> for 🐹
+              {isTouchDevice ? "tap to ripple · hold" : "hover to steer · click to ripple · hold"}{" "}
+              <span className="text-primary">(or &ldquo;e&rdquo;)</span> for 🐹
             </span>
           </div>
 
@@ -394,14 +396,12 @@ export default function Portfolio() {
       {/* Navigation Bar */}
       <Navigation scrolled={scrolled} />
 
-      {/* Tech Stack Section */}
-      <TechStackSection />
-
-      {/* Projects Section */}
-      <ProjectsSection />
-
-      {/* Contact Section */}
-      <ContactSection />
+      {/* Content sections sit cleanly above the subtly faded ambient ASCII canvas */}
+      <div className="relative z-10 bg-gradient-to-b from-transparent via-background/75 to-background/85">
+        <TechStackSection />
+        <ProjectsSection />
+        <ContactSection />
+      </div>
     </main>
   )
 }

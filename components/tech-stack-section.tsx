@@ -47,69 +47,74 @@ import {
 
 const techStacks = [
   {
-    category: "AI / ML & Vision",
+    code: "01",
+    category: "AI & Vision",
     technologies: [
-      { name: "PyTorch", icon: SiPytorch, color: "text-[#EE4C2C]" },
-      { name: "Hugging Face", icon: SiHuggingface, color: "text-[#FFD21E]" },
-      { name: "OpenCV", icon: SiOpencv, color: "text-[#5C3EE8]" },
-      { name: "Scikit-learn", icon: SiScikitlearn, color: "text-[#F7931E]" },
-      { name: "TensorFlow", icon: SiTensorflow, color: "text-[#FF6F00]" },
-      { name: "Pandas", icon: SiPandas, color: "text-foreground" },
-      { name: "NumPy", icon: SiNumpy, color: "text-[#4DABCF]" },
+      { name: "PyTorch", icon: SiPytorch, accent: "group-hover/chip:text-[#EE4C2C]" },
+      { name: "Hugging Face", icon: SiHuggingface, accent: "group-hover/chip:text-[#FFD21E]" },
+      { name: "OpenCV", icon: SiOpencv, accent: "group-hover/chip:text-[#5C3EE8]" },
+      { name: "Scikit-learn", icon: SiScikitlearn, accent: "group-hover/chip:text-[#F7931E]" },
+      { name: "TensorFlow", icon: SiTensorflow, accent: "group-hover/chip:text-[#FF6F00]" },
+      { name: "Pandas", icon: SiPandas, accent: "group-hover/chip:text-primary" },
+      { name: "NumPy", icon: SiNumpy, accent: "group-hover/chip:text-[#4DABCF]" },
     ],
   },
   {
+    code: "02",
     category: "Languages",
     technologies: [
-      { name: "Python", icon: SiPython, color: "text-[#3776AB]" },
-      { name: "TypeScript", icon: SiTypescript, color: "text-[#3178C6]" },
-      { name: "JavaScript", icon: SiJavascript, color: "text-[#F7DF1E]" },
-      { name: "Java", icon: SiOpenjdk, color: "text-[#E76F00]" },
-      { name: "PHP", icon: SiPhp, color: "text-[#777BB4]" },
-      { name: "C", icon: SiC, color: "text-[#A8B9CC]" },
-      { name: "C++", icon: SiCplusplus, color: "text-[#00599C]" },
+      { name: "Python", icon: SiPython, accent: "group-hover/chip:text-[#3776AB]" },
+      { name: "TypeScript", icon: SiTypescript, accent: "group-hover/chip:text-[#3178C6]" },
+      { name: "JavaScript", icon: SiJavascript, accent: "group-hover/chip:text-[#F7DF1E]" },
+      { name: "Java", icon: SiOpenjdk, accent: "group-hover/chip:text-[#E76F00]" },
+      { name: "PHP", icon: SiPhp, accent: "group-hover/chip:text-[#777BB4]" },
+      { name: "C", icon: SiC, accent: "group-hover/chip:text-[#A8B9CC]" },
+      { name: "C++", icon: SiCplusplus, accent: "group-hover/chip:text-[#00599C]" },
     ],
   },
   {
-    category: "Frontend & UI",
+    code: "03",
+    category: "Frontend",
     technologies: [
-      { name: "React", icon: SiReact, color: "text-[#61DAFB]" },
-      { name: "Next.js", icon: SiNextdotjs, color: "text-foreground" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-[#06B6D4]" },
-      { name: "Vite", icon: SiVite, color: "text-[#646CFF]" },
-      { name: "Bootstrap", icon: SiBootstrap, color: "text-[#7952B3]" },
-      { name: "HTML5", icon: SiHtml5, color: "text-[#E34F26]" },
-      { name: "CSS3", icon: SiCss3, color: "text-[#1572B6]" },
-      { name: "Figma", icon: SiFigma, color: "text-[#F24E1E]" },
+      { name: "React", icon: SiReact, accent: "group-hover/chip:text-[#61DAFB]" },
+      { name: "Next.js", icon: SiNextdotjs, accent: "group-hover/chip:text-foreground" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, accent: "group-hover/chip:text-[#06B6D4]" },
+      { name: "Vite", icon: SiVite, accent: "group-hover/chip:text-[#646CFF]" },
+      { name: "Bootstrap", icon: SiBootstrap, accent: "group-hover/chip:text-[#7952B3]" },
+      { name: "HTML5", icon: SiHtml5, accent: "group-hover/chip:text-[#E34F26]" },
+      { name: "CSS3", icon: SiCss3, accent: "group-hover/chip:text-[#1572B6]" },
+      { name: "Figma", icon: SiFigma, accent: "group-hover/chip:text-[#F24E1E]" },
     ],
   },
   {
+    code: "04",
     category: "Backend & Data",
     technologies: [
-      { name: "Laravel", icon: SiLaravel, color: "text-[#FF2D20]" },
-      { name: "FastAPI", icon: SiFastapi, color: "text-[#009688]" },
-      { name: "Node.js", icon: SiNodedotjs, color: "text-[#339933]" },
-      { name: "Flask", icon: SiFlask, color: "text-foreground" },
-      { name: "PostgreSQL", icon: SiPostgresql, color: "text-[#4169E1]" },
-      { name: "MySQL", icon: SiMysql, color: "text-[#4479A1]" },
-      { name: "Supabase", icon: SiSupabase, color: "text-[#3ECF8E]" },
-      { name: "Redis", icon: SiRedis, color: "text-[#DC382D]" },
-      { name: "SQLite", icon: SiSqlite, color: "text-[#0F80CC]" },
+      { name: "Laravel", icon: SiLaravel, accent: "group-hover/chip:text-[#FF2D20]" },
+      { name: "FastAPI", icon: SiFastapi, accent: "group-hover/chip:text-[#009688]" },
+      { name: "Node.js", icon: SiNodedotjs, accent: "group-hover/chip:text-[#339933]" },
+      { name: "Flask", icon: SiFlask, accent: "group-hover/chip:text-foreground" },
+      { name: "PostgreSQL", icon: SiPostgresql, accent: "group-hover/chip:text-[#4169E1]" },
+      { name: "MySQL", icon: SiMysql, accent: "group-hover/chip:text-[#4479A1]" },
+      { name: "Supabase", icon: SiSupabase, accent: "group-hover/chip:text-[#3ECF8E]" },
+      { name: "Redis", icon: SiRedis, accent: "group-hover/chip:text-[#DC382D]" },
+      { name: "SQLite", icon: SiSqlite, accent: "group-hover/chip:text-[#0F80CC]" },
     ],
   },
   {
-    category: "Tools & Cloud",
+    code: "05",
+    category: "Cloud & Tools",
     technologies: [
-      { name: "Docker", icon: SiDocker, color: "text-[#2496ED]" },
-      { name: "Git", icon: SiGit, color: "text-[#F05032]" },
-      { name: "GitHub", icon: SiGithub, color: "text-foreground" },
-      { name: "GH Actions", icon: SiGithubactions, color: "text-[#2088FF]" },
-      { name: "Linux", icon: SiLinux, color: "text-foreground" },
-      { name: "Vercel", icon: SiVercel, color: "text-foreground" },
-      { name: "Render", icon: SiRender, color: "text-foreground" },
-      { name: "Streamlit", icon: SiStreamlit, color: "text-[#FF4B4B]" },
-      { name: "Firebase", icon: SiFirebase, color: "text-[#FFCA28]" },
-      { name: "Postman", icon: SiPostman, color: "text-[#FF6C37]" },
+      { name: "Docker", icon: SiDocker, accent: "group-hover/chip:text-[#2496ED]" },
+      { name: "Git", icon: SiGit, accent: "group-hover/chip:text-[#F05032]" },
+      { name: "GitHub", icon: SiGithub, accent: "group-hover/chip:text-foreground" },
+      { name: "GH Actions", icon: SiGithubactions, accent: "group-hover/chip:text-[#2088FF]" },
+      { name: "Linux", icon: SiLinux, accent: "group-hover/chip:text-foreground" },
+      { name: "Vercel", icon: SiVercel, accent: "group-hover/chip:text-foreground" },
+      { name: "Render", icon: SiRender, accent: "group-hover/chip:text-foreground" },
+      { name: "Streamlit", icon: SiStreamlit, accent: "group-hover/chip:text-[#FF4B4B]" },
+      { name: "Firebase", icon: SiFirebase, accent: "group-hover/chip:text-[#FFCA28]" },
+      { name: "Postman", icon: SiPostman, accent: "group-hover/chip:text-[#FF6C37]" },
     ],
   },
 ]
@@ -122,82 +127,73 @@ export function TechStackSection() {
   const visibleStacks = selected === "All" ? techStacks : techStacks.filter((s) => s.category === selected)
 
   return (
-    <section id="stack" className="relative w-full py-20 sm:py-24 px-4 sm:px-6 bg-background">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-10 sm:mb-12">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-            Tech Stack
-          </h2>
-          <p className="text-base sm:text-xl text-muted-foreground">
-            Technologies and frameworks I ship with across AI, web, and systems
-          </p>
-        </div>
+    <section id="stack" className="relative w-full py-14 sm:py-20 px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto">
+        {/* Compact editorial header + inline category switcher */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
+              // Stack &amp; Tooling
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+              Tech Stack
+            </h2>
+          </div>
 
-        {/* Mobile-friendly horizontal filter strip */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8 sm:mb-10 sm:justify-center snap-x">
-          {categories.map((cat) => {
-            const active = selected === cat
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelected(cat)}
-                className={`snap-start shrink-0 min-h-10 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all active:scale-95 ${
-                  active
-                    ? "bg-primary text-primary-foreground border-primary shadow-sm shadow-primary/25"
-                    : "bg-card/60 text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
-                }`}
-              >
-                {cat}
-              </button>
-            )
-          })}
-        </div>
-
-        <div
-          className={`grid gap-6 ${
-            visibleStacks.length === 1 ? "grid-cols-1 max-w-3xl mx-auto" : "grid-cols-1 md:grid-cols-2"
-          }`}
-        >
-          {visibleStacks.map((stack, idx) => {
-            // Make the 5th card span both columns on desktop when showing "All" so there's no awkward orphan gap
-            const spanFull = selected === "All" && visibleStacks.length % 2 === 1 && idx === visibleStacks.length - 1
-            return (
-              <div
-                key={stack.category}
-                className={`group relative p-5 sm:p-7 rounded-2xl border border-border bg-card/50 backdrop-blur-sm hover:border-primary/50 transition-all duration-300 ${
-                  spanFull ? "md:col-span-2" : ""
-                }`}
-              >
-                <div className="flex items-center justify-between mb-5">
-                  <h3 className="text-xl sm:text-2xl font-semibold text-primary">{stack.category}</h3>
-                  <span className="text-xs font-mono text-muted-foreground">{stack.technologies.length} tools</span>
-                </div>
-                <div
-                  className={`grid gap-2.5 sm:gap-3 ${
-                    spanFull
-                      ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-5"
-                      : visibleStacks.length === 1
-                        ? "grid-cols-2 sm:grid-cols-3"
-                        : "grid-cols-2"
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 snap-x">
+            {categories.map((cat) => {
+              const active = selected === cat
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelected(cat)}
+                  className={`snap-start shrink-0 min-h-8 px-3 py-1 rounded-full text-xs font-mono border transition-colors active:scale-95 ${
+                    active
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-card/50 text-muted-foreground border-border/70 hover:border-primary/40 hover:text-foreground"
                   }`}
                 >
-                  {stack.technologies.map((tech) => {
-                    const Icon = tech.icon
-                    return (
-                      <div
-                        key={tech.name}
-                        className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl bg-background/60 border border-transparent hover:border-primary/25 hover:bg-background transition-all duration-200"
-                      >
-                        <Icon className={`text-2xl sm:text-3xl shrink-0 ${tech.color}`} />
-                        <span className="text-xs sm:text-sm font-medium truncate">{tech.name}</span>
-                      </div>
-                    )
-                  })}
-                </div>
+                  {cat}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Single sleek dark-glass index panel (concentric radius + 1px top rim highlight) */}
+        <div className="dark-card-rim rounded-2xl border border-border/80 bg-card/65 backdrop-blur-xl backdrop-saturate-180 divide-y divide-border/50 overflow-hidden">
+          {visibleStacks.map((stack) => (
+            <div
+              key={stack.category}
+              className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-6"
+            >
+              <div className="sm:w-40 shrink-0 flex items-baseline gap-2">
+                <span className="text-[11px] font-mono text-primary/70">{stack.code}</span>
+                <h3 className="text-xs sm:text-sm font-mono font-semibold text-foreground/90 tracking-tight">
+                  {stack.category}
+                </h3>
               </div>
-            )
-          })}
+
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                {stack.technologies.map((tech) => {
+                  const Icon = tech.icon
+                  return (
+                    <span
+                      key={tech.name}
+                      className="group/chip inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-background/55 px-2.5 py-1.5 text-xs font-medium text-foreground/85 transition-colors duration-150 hover:border-primary/40 hover:bg-background/90 hover:text-foreground"
+                    >
+                      <Icon
+                        aria-hidden="true"
+                        className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-colors duration-150 ${tech.accent}`}
+                      />
+                      <span>{tech.name}</span>
+                    </span>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

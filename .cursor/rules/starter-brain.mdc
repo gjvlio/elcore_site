@@ -1,0 +1,13 @@
+---
+description: Use when scoping a new project, auditing security/backend/launch readiness, adding premium UI motion, or syncing decisions across multiple AI agents using the local starter-brain data bank.
+globs:
+alwaysApply: false
+---
+
+# Starter Brain Multi-Agent Rule
+
+1. Check `.starter-brain.md` in the project root first so you do not re-ask answered intake questions or conflict with another agent's completed work.
+2. Reference `d:\Documents\Programming\starter-brain\INDEX.md` and `d:\Documents\Programming\starter-brain\00-PROJECT-INTAKE.md`.
+3. Evaluate applicability for the project's actual stack and scale before recommending anything.
+4. Never apply items all at once — propose a tailored `Do Now / Before Launch / Later / Skip` plan and wait for the user's explicit approval on every decision.
+5. Record all approved, skipped, deferred, and completed items in `.starter-brain.md` for seamless handoff to other AI models/agents.

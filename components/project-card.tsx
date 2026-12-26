@@ -13,7 +13,11 @@ export function ProjectCard({ project }: { project: Project }) {
       {/* Always-visible media preview so mobile & touch users see demos without needing hover */}
       <div className="px-4 pt-4 sm:px-6 sm:pt-6">
         <div className="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
-          <ProjectPreview src={project.preview} alt={`${project.title} preview`} />
+          <ProjectPreview
+            src={project.preview}
+            alt={`${project.title} preview`}
+            orientation={project.previewOrientation}
+          />
         </div>
       </div>
 

@@ -1,19 +1,29 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Maximize2, X } from "lucide-react"
 import type { ProjectGalleryItem } from "@/lib/projects"
 
 export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
   const [active, setActive] = useState<ProjectGalleryItem | null>(null)
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLButtonElement | null>(null)
 
   useEffect(() => {
     if (!active) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    closeBtnRef.current?.focus()
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActive(null)
     }
     window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener("keydown", onKeyDown)
+      triggerRef.current?.focus()
+    }
   }, [active])
 
   return (
@@ -25,8 +35,11 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
             <button
               key={item.src}
               type="button"
-              onClick={() => setActive(item)}
-              className="group text-left overflow-hidden rounded-xl border border-border bg-card/60 hover:border-primary/50 transition-all active:scale-[0.99] flex flex-col"
+              onClick={(e) => {
+                triggerRef.current = e.currentTarget
+                setActive(item)
+              }}
+              className="group text-left overflow-hidden rounded-xl border border-border bg-card/60 hover:border-primary/50 transition-all active:scale-[0.99] flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <div
                 className={`relative aspect-video w-full overflow-hidden ${
@@ -56,6 +69,7 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
         <div
           role="dialog"
           aria-modal="true"
+          aria-labelledby="lightbox-caption"
           onClick={() => setActive(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
         >
@@ -64,12 +78,15 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
             className="relative w-full max-w-4xl max-h-[90dvh] flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-2xl"
           >
             <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border">
-              <p className="text-xs sm:text-sm text-muted-foreground truncate">{active.caption}</p>
+              <p id="lightbox-caption" className="text-xs sm:text-sm text-muted-foreground truncate">
+                {active.caption}
+              </p>
               <button
+                ref={closeBtnRef}
                 type="button"
                 aria-label="Close zoom preview"
                 onClick={() => setActive(null)}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border hover:bg-muted transition-colors"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <X className="h-4 w-4" />
               </button>

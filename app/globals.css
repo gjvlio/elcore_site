@@ -114,11 +114,30 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  [id],
+  section {
+    scroll-margin-top: 5.5rem;
+  }
+  .dark [data-slot="card"],
+  .dark .dark-card-rim {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13);
   }
 }
 

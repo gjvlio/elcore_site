@@ -18,6 +18,8 @@ export interface Project {
   techStack: string[]
   /** Path to a demo video/image/svg in /public. */
   preview: string
+  /** Set to "portrait" for phone/vertical recordings so they aren't cropped in 16:9 frames. */
+  previewOrientation?: "landscape" | "portrait"
   /** Optional extra figures/architecture diagrams shown on the detail page. */
   gallery?: ProjectGalleryItem[]
   github?: string
@@ -40,7 +42,7 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 export const projects: Project[] = [
   {
     slug: "deepsentinel",
-    preview: "/projects/deepsentinel.svg",
+    preview: "/projects/deepsentinel.mp4",
     gallery: [
       {
         src: "/projects/deepsentinel-architecture.svg",
@@ -75,7 +77,7 @@ export const projects: Project[] = [
   },
   {
     slug: "chaingate",
-    preview: "/projects/chaingate.svg",
+    preview: "/projects/chaingate.mp4",
     title: "ChainGate",
     role: "Full-Stack & Security Engineer",
     period: "2026",
@@ -160,7 +162,7 @@ export const projects: Project[] = [
   },
   {
     slug: "setra",
-    preview: "/projects/setra.svg",
+    preview: "/projects/setra.mp4",
     title: "Setra",
     role: "Language Designer & Compiler Engineer",
     period: "2026",
@@ -180,7 +182,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lexweb-admin",
-    preview: "/projects/lexweb-admin.svg",
+    preview: "/projects/lexweb-admin.mp4",
     title: "LexWeb Admin Portal",
     role: "Frontend Developer",
     period: "August 2026",
@@ -200,7 +202,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lexmeet-g5",
-    preview: "/projects/lexmeet-g5.svg",
+    preview: "/projects/lexwebg5.mp4",
     title: "LexMeet — Rizal Law Office",
     role: "Frontend Developer",
     period: "July 2026 – August 2026",
@@ -220,7 +222,7 @@ export const projects: Project[] = [
   },
   {
     slug: "moviebox",
-    preview: "/projects/moviebox.svg",
+    preview: "/projects/moviebox.mp4",
     title: "Moviebox",
     role: "Database Administrator",
     period: "May 2025 – June 2025",
@@ -240,7 +242,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tugma",
-    preview: "/projects/tugma.svg",
+    preview: "/projects/tugma.mp4",
     title: "Tugma",
     role: "Backend Developer",
     period: "May 2025 – June 2025",
@@ -260,7 +262,8 @@ export const projects: Project[] = [
   },
   {
     slug: "polymart",
-    preview: "/projects/polymart.svg",
+    preview: "/projects/polymart.mp4",
+    previewOrientation: "portrait",
     title: "Polymart",
     role: "Backend Developer / Sub-team Lead",
     period: "December 2024 – January 2025",

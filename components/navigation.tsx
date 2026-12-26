@@ -22,7 +22,7 @@ export function Navigation({ scrolled }: NavigationProps) {
         scrolled ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
       }`}
     >
-      <div className="backdrop-blur-lg bg-background/85 border-b border-border">
+      <div className="backdrop-blur-lg backdrop-saturate-180 bg-background/85 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           {/* Logo */}
           <button

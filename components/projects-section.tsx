@@ -10,8 +10,11 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="py-20 sm:py-24 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+        <div className="text-center mb-10 sm:mb-14">
+          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
+            // Selected Work
+          </p>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-3 sm:mb-4 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
             Featured Projects
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">

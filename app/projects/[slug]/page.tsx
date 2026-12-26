@@ -67,7 +67,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           )}
 
           <div className="reveal reveal-2 mb-8">
-            <ProjectPreview src={project.preview} alt={`${project.title} preview`} />
+            <ProjectPreview
+              src={project.preview}
+              alt={`${project.title} preview`}
+              orientation={project.previewOrientation}
+              variant="detail"
+            />
           </div>
 
           <p className="reveal reveal-3 text-base sm:text-lg leading-relaxed mb-8">{project.description}</p>

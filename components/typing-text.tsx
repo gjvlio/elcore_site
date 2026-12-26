@@ -73,7 +73,7 @@ export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) 
       </h1>
 
       <div className="mt-6 sm:mt-8 max-w-2xl mx-auto">
-        <div className="backdrop-blur-md bg-background/50 dark:bg-background/65 rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 border border-primary/30 shadow-[0_0_30px_rgba(225,120,40,0.12)] dark:shadow-[0_0_30px_rgba(68,255,136,0.15)]">
+        <div className="dark-card-rim backdrop-blur-xl backdrop-saturate-180 bg-background/55 dark:bg-background/70 rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 border border-primary/25 shadow-[0_0_30px_rgba(225,120,40,0.1)] dark:shadow-[0_0_30px_rgba(68,255,136,0.12)]">
           <p className="text-sm sm:text-base md:text-lg font-light leading-relaxed text-foreground/90">
             BS Computer Science @ PUP — building{" "}
             <span className="font-medium text-primary">AI/ML &amp; Computer Vision</span> systems,{" "}

@@ -53,7 +53,11 @@ export function ProjectsExplorer() {
           >
             <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-4 sm:gap-6 p-4 sm:p-6 items-center">
               <div className="w-full">
-                <ProjectPreview src={project.preview} alt={`${project.title} preview`} />
+                <ProjectPreview
+                  src={project.preview}
+                  alt={`${project.title} preview`}
+                  orientation={project.previewOrientation}
+                />
               </div>
 
               <div className="min-w-0">

@@ -34,8 +34,11 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-20 sm:py-24 px-4 sm:px-6 flex items-center">
       <div className="max-w-4xl mx-auto w-full">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+        <div className="text-center mb-10 sm:mb-14">
+          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
+            // Connect
+          </p>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-3 sm:mb-4 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
             Get In Touch
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
@@ -122,7 +125,7 @@ export function ContactSection() {
         </div>
 
         <footer className="mt-14 sm:mt-16 text-center text-xs sm:text-sm text-muted-foreground">
-          <p>© 2026 Geuel John Rivera (elcore). Built with Next.js &amp; Three.js.</p>
+          <p>© 2026 Geuel John Rivera (elcore). Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
       </div>
     </section>
