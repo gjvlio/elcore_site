@@ -4,6 +4,8 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LiquidHeadingTracker } from "@/components/liquid-heading-tracker"
+import { MatrixBootLoader } from "@/components/matrix-boot-loader"
+import { CapybaraChatbot } from "@/components/capybara-chatbot"
 import "./globals.css"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
@@ -56,7 +58,9 @@ export default function RootLayout({
       <body className="font-sans antialiased overflow-x-hidden">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <LiquidHeadingTracker />
+          <MatrixBootLoader />
           {children}
+          <CapybaraChatbot />
           <Analytics />
         </ThemeProvider>
       </body>

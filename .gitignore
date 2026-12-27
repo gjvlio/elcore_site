@@ -68,3 +68,8 @@ storybook-static/
 
 # raw demo gifs (converted to mp4 for web)
 public/projects/*.gif
+
+# Python bytecode & heavy unused ONNX exports (browser uses Int8 .bin)
+__pycache__/
+*.pyc
+public/models/*.onnx

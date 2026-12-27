@@ -15,6 +15,7 @@ import {
   Mail,
   MapPin,
   Sparkles,
+  Volume2,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -136,6 +137,23 @@ const CERTS_AND_AWARDS = [
 export function AboutInteractive() {
   const [activeTab, setActiveTab] = useState<AboutTab>("experience")
   const [selectedExpId, setSelectedExpId] = useState<string>("lexmeet")
+  const [speaking, setSpeaking] = useState(false)
+
+  const handlePronounce = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return
+    try {
+      window.speechSynthesis.cancel()
+      const utter = new SpeechSynthesisUtterance("Geh-well")
+      utter.lang = "en-US"
+      utter.rate = 0.88
+      utter.onstart = () => setSpeaking(true)
+      utter.onend = () => setSpeaking(false)
+      utter.onerror = () => setSpeaking(false)
+      window.speechSynthesis.speak(utter)
+    } catch {
+      setSpeaking(false)
+    }
+  }
 
   const selectedExp = EXPERIENCES.find((e) => e.id === selectedExpId) ?? EXPERIENCES[0]
 
@@ -156,9 +174,24 @@ export function AboutInteractive() {
               </span>
             </div>
 
-            <h1 className="heading-gradient-hover inline-block text-3xl sm:text-5xl font-bold tracking-[-0.03em] mb-3">
+            <h1 className="heading-gradient-hover inline-block text-3xl sm:text-5xl font-bold tracking-[-0.03em] mb-2">
               Geuel John Rivera
             </h1>
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePronounce}
+                aria-label="Hear how to pronounce Geuel (geh-well)"
+                className="inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 hover:bg-primary/20 px-2.5 py-0.5 text-xs font-mono text-primary transition-colors cursor-pointer"
+              >
+                <Volume2 className={`h-3.5 w-3.5 ${speaking ? "animate-pulse" : ""}`} />
+                <span>/geh-well/</span>
+                <span className="text-muted-foreground">· &ldquo;el&rdquo;</span>
+              </button>
+              <span className="text-[11px] font-mono text-muted-foreground">
+                like &ldquo;get well soon&rdquo;, without the t
+              </span>
+            </div>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
               Known online as <span className="font-mono text-primary">elcore</span> — a Computer Science student at
               Polytechnic University of the Philippines and former Full-Stack SWE Intern at{" "}
