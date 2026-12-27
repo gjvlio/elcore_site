@@ -9,9 +9,9 @@ const hasLink = (url?: string) => Boolean(url && url !== "#")
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <Card className="group relative flex flex-col overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm">
-      {/* Always-visible media preview so mobile & touch users see demos without needing hover */}
-      <div className="px-4 pt-4 sm:px-6 sm:pt-6">
+    <Card className="group relative flex flex-col overflow-hidden rounded-2xl hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 bg-card/55 backdrop-blur-md backdrop-saturate-180">
+      {/* Concentric outer (16px) - padding (12-16px) -> crisp inner radius */}
+      <div className="px-3.5 pt-3.5 sm:px-4 sm:pt-4">
         <div className="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
           <ProjectPreview
             src={project.preview}

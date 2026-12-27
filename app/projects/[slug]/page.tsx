@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <p className="text-xs sm:text-sm text-primary/80 font-mono">{project.period}</p>
           </div>
 
-          <h1 className="reveal reveal-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+          <h1 className="reveal reveal-1 heading-gradient-hover inline-block text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] mb-3">
             {project.title}
           </h1>
           <p className="reveal reveal-2 text-base sm:text-lg text-muted-foreground mb-5">{project.role}</p>

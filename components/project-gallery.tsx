@@ -1,13 +1,32 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import { Maximize2, X } from "lucide-react"
 import type { ProjectGalleryItem } from "@/lib/projects"
 
+const EXIT_MS = 115
+
 export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
   const [active, setActive] = useState<ProjectGalleryItem | null>(null)
+  const [closing, setClosing] = useState(false)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
   const triggerRef = useRef<HTMLButtonElement | null>(null)
+  const closeTimerRef = useRef<number | null>(null)
+
+  const dismiss = useCallback(() => {
+    if (closing) return
+    setClosing(true)
+    closeTimerRef.current = window.setTimeout(() => {
+      setActive(null)
+      setClosing(false)
+    }, EXIT_MS)
+  }, [closing])
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     if (!active) return
@@ -16,7 +35,7 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
     closeBtnRef.current?.focus()
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActive(null)
+      if (e.key === "Escape") dismiss()
     }
     window.addEventListener("keydown", onKeyDown)
     return () => {
@@ -24,7 +43,7 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
       window.removeEventListener("keydown", onKeyDown)
       triggerRef.current?.focus()
     }
-  }, [active])
+  }, [active, dismiss])
 
   return (
     <>
@@ -37,6 +56,7 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
               type="button"
               onClick={(e) => {
                 triggerRef.current = e.currentTarget
+                setClosing(false)
                 setActive(item)
               }}
               className="group text-left overflow-hidden rounded-xl border border-border bg-card/60 hover:border-primary/50 transition-all active:scale-[0.99] flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -64,18 +84,22 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
         })}
       </div>
 
-      {/* Tap-to-zoom lightbox */}
+      {/* Tap-to-zoom lightbox with Starter-Brain Bending Zoom enter + Fast-Exit dismiss */}
       {active && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-caption"
-          onClick={() => setActive(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          onClick={dismiss}
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 ${
+            closing ? "lightbox-backdrop-exit" : "lightbox-backdrop-enter"
+          }`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl max-h-[90dvh] flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-2xl"
+            className={`relative w-full max-w-4xl max-h-[90dvh] flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-2xl ${
+              closing ? "lightbox-panel-exit" : "lightbox-panel-enter"
+            }`}
           >
             <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border">
               <p id="lightbox-caption" className="text-xs sm:text-sm text-muted-foreground truncate">
@@ -85,7 +109,7 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
                 ref={closeBtnRef}
                 type="button"
                 aria-label="Close zoom preview"
-                onClick={() => setActive(null)}
+                onClick={dismiss}
                 className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border hover:bg-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <X className="h-4 w-4" />

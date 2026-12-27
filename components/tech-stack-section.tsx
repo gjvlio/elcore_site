@@ -135,7 +135,7 @@ export function TechStackSection() {
             <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
               // Stack &amp; Tooling
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <h2 className="heading-gradient-hover inline-block text-3xl sm:text-4xl font-bold tracking-[-0.025em]">
               Tech Stack
             </h2>
           </div>
@@ -161,8 +161,11 @@ export function TechStackSection() {
           </div>
         </div>
 
-        {/* Single sleek dark-glass index panel (concentric radius + 1px top rim highlight) */}
-        <div className="dark-card-rim rounded-2xl border border-border/80 bg-card/65 backdrop-blur-xl backdrop-saturate-180 divide-y divide-border/50 overflow-hidden">
+        {/* Single sleek dark-glass index panel (concentric radius + 1px top rim highlight + blurred tab switch) */}
+        <div
+          key={selected}
+          className="blur-slide-in dark-card-rim rounded-2xl border border-border/80 bg-card/65 backdrop-blur-xl backdrop-saturate-180 divide-y divide-border/50 overflow-hidden"
+        >
           {visibleStacks.map((stack) => (
             <div
               key={stack.category}

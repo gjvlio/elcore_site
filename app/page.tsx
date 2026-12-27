@@ -3,7 +3,7 @@
 import type React from "react"
 import { useEffect, useState, useRef, useCallback } from "react"
 import { useTheme } from "next-themes"
-import { Compass, Hand, MousePointerClick } from "lucide-react"
+import { Compass } from "lucide-react"
 import { TypingText } from "@/components/typing-text"
 import { AsciiHeroCanvas, type AsciiCapybara, type AsciiRipple } from "@/components/ascii-hero-canvas"
 import { Navigation } from "@/components/navigation"
@@ -15,12 +15,6 @@ import { useDeviceTilt } from "@/hooks/use-device-tilt"
 
 const HOLD_DURATION_MS = 500
 const MOVE_CANCEL_PX = 14
-
-interface HoldIndicator {
-  x: number
-  y: number
-  progress: number
-}
 
 function vibrate(pattern: number | number[]) {
   if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
@@ -36,7 +30,6 @@ export default function Portfolio() {
   const { resolvedTheme } = useTheme()
   const theme = resolvedTheme === "light" ? "light" : "dark"
   const [scrolled, setScrolled] = useState(false)
-  const [holdIndicator, setHoldIndicator] = useState<HoldIndicator | null>(null)
 
   const {
     tiltRef,
@@ -56,14 +49,13 @@ export default function Portfolio() {
 
   const activePointerRef = useRef<{
     id: number
-    startTime: number
     clientX: number
     clientY: number
     normX: number
     normY: number
     spawnedByHold: boolean
   } | null>(null)
-  const holdRafRef = useRef<number | null>(null)
+  const holdTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -99,11 +91,10 @@ export default function Portfolio() {
   }, [])
 
   const clearHold = useCallback(() => {
-    if (holdRafRef.current !== null) {
-      cancelAnimationFrame(holdRafRef.current)
-      holdRafRef.current = null
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current)
+      holdTimerRef.current = null
     }
-    setHoldIndicator(null)
   }, [])
 
   useEffect(() => clearHold, [clearHold])
@@ -144,14 +135,11 @@ export default function Portfolio() {
     if (e.button !== 0 && e.pointerType === "mouse") return
     if ((e.target as HTMLElement).closest(".hero-interactive")) return
 
-    const rect = e.currentTarget.getBoundingClientRect()
     const normX = e.clientX / Math.max(1, window.innerWidth)
     const normY = e.clientY / Math.max(1, window.innerHeight)
-    const startTime = performance.now()
 
     activePointerRef.current = {
       id: e.pointerId,
-      startTime,
       clientX: e.clientX,
       clientY: e.clientY,
       normX,
@@ -159,34 +147,18 @@ export default function Portfolio() {
       spawnedByHold: false,
     }
 
-    const tick = () => {
+    // Silent secret 500ms hold spawns an ASCII capybara (no visible loading ring)
+    clearHold()
+    holdTimerRef.current = window.setTimeout(() => {
       const current = activePointerRef.current
       if (!current) return
-      const elapsed = performance.now() - current.startTime
-      const progress = Math.min(1, elapsed / HOLD_DURATION_MS)
-
-      if (elapsed > 110) {
-        setHoldIndicator({
-          x: current.clientX - rect.left,
-          y: current.clientY - rect.top,
-          progress,
-        })
-      }
-
-      if (elapsed >= HOLD_DURATION_MS) {
-        current.spawnedByHold = true
-        triggerRipple(current.normX, current.normY, true)
-        spawnCapybara(current.normX, current.normY)
-        vibrate([18, 28, 35])
-        clearHold()
-        activePointerRef.current = null
-        return
-      }
-
-      holdRafRef.current = requestAnimationFrame(tick)
-    }
-
-    holdRafRef.current = requestAnimationFrame(tick)
+      current.spawnedByHold = true
+      triggerRipple(current.normX, current.normY, true)
+      spawnCapybara(current.normX, current.normY)
+      vibrate([18, 28, 35])
+      activePointerRef.current = null
+      holdTimerRef.current = null
+    }, HOLD_DURATION_MS)
   }
 
   const handleCanvasPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -241,9 +213,6 @@ export default function Portfolio() {
     document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
   }
 
-  const ringRadius = 24
-  const ringCircumference = 2 * Math.PI * ringRadius
-
   return (
     <main className="relative">
       {/* Full-Page Interactive ASCII Backdrop — seamlessly fades to subtle ambient after the hero */}
@@ -273,44 +242,11 @@ export default function Portfolio() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(250,244,236,0.76)_0%,rgba(250,244,236,0.28)_48%,transparent_76%)] dark:bg-[radial-gradient(circle_at_50%_48%,rgba(7,16,12,0.7)_0%,rgba(7,16,12,0.22)_48%,transparent_76%)]"
           />
-
-          {/* Visual hold-to-spawn ASCII capybara charge ring */}
-          {holdIndicator && (
-            <div
-              className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
-              style={{ left: holdIndicator.x, top: holdIndicator.y }}
-            >
-              <svg width="60" height="60" viewBox="0 0 60 60" className="-rotate-90 drop-shadow-md">
-                <circle
-                  cx="30"
-                  cy="30"
-                  r={ringRadius}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  className="text-primary/20"
-                />
-                <circle
-                  cx="30"
-                  cy="30"
-                  r={ringRadius}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  strokeDasharray={ringCircumference}
-                  strokeDashoffset={ringCircumference * (1 - holdIndicator.progress)}
-                  className="text-primary"
-                />
-              </svg>
-              <span className="absolute inset-0 flex items-center justify-center text-base">🐹</span>
-            </div>
-          )}
         </div>
 
         {/* Center Hero Content */}
         <div
-          className={`hero-interactive absolute inset-0 flex items-center justify-center transition-all duration-700 pointer-events-none pb-16 sm:pb-8 ${
+          className={`hero-interactive absolute inset-0 flex items-center justify-center transition-all duration-700 pointer-events-none pb-12 sm:pb-8 ${
             scrolled ? "opacity-0 scale-110" : "opacity-100 scale-100"
           }`}
         >
@@ -362,24 +298,12 @@ export default function Portfolio() {
           <ThemeToggle />
         </div>
 
-        {/* Bottom HUD */}
+        {/* Clean Scroll Indicator Only (keeps easter eggs a true secret!) */}
         <div
-          className={`pointer-events-none absolute inset-x-0 bottom-5 sm:bottom-8 z-40 flex flex-col items-center gap-3 px-4 transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-x-0 bottom-6 sm:bottom-8 z-40 flex justify-center transition-opacity duration-500 ${
             scrolled ? "opacity-0" : "opacity-100"
           }`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/65 px-3.5 py-1.5 text-[11px] sm:text-xs font-mono text-muted-foreground backdrop-blur-md backdrop-saturate-180">
-            {isTouchDevice ? (
-              <Hand className="h-3.5 w-3.5 shrink-0 text-primary animate-pulse" />
-            ) : (
-              <MousePointerClick className="h-3.5 w-3.5 shrink-0 text-primary animate-pulse" />
-            )}
-            <span>
-              {isTouchDevice ? "tap to ripple · hold" : "hover to steer · click to ripple · hold"}{" "}
-              <span className="text-primary">(or &ldquo;e&rdquo;)</span> for 🐹
-            </span>
-          </div>
-
           <button
             type="button"
             aria-label="Scroll to content"

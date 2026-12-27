@@ -9,6 +9,30 @@ interface TypingTextProps {
   onExploreProjects?: () => void
 }
 
+const BIO_TOKENS: Array<{ text: string; accent?: boolean }> = [
+  { text: "BS" },
+  { text: "Computer" },
+  { text: "Science" },
+  { text: "@" },
+  { text: "PUP" },
+  { text: "—" },
+  { text: "building" },
+  { text: "AI/ML", accent: true },
+  { text: "&", accent: true },
+  { text: "Computer", accent: true },
+  { text: "Vision", accent: true },
+  { text: "systems," },
+  { text: "full-stack", accent: true },
+  { text: "web", accent: true },
+  { text: "apps,", accent: true },
+  { text: "and" },
+  { text: "custom" },
+  { text: "languages" },
+  { text: "shipped" },
+  { text: "to" },
+  { text: "production." },
+]
+
 export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) {
   const [text, setText] = useState("")
   const [isTypingComplete, setIsTypingComplete] = useState(false)
@@ -24,7 +48,7 @@ export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) 
         setIsTypingComplete(true)
         clearInterval(typingInterval)
       }
-    }, 135)
+    }, 125)
 
     return () => clearInterval(typingInterval)
   }, [])
@@ -33,10 +57,11 @@ export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) 
     return text.split("").map((char, index) => {
       if (char === "e" && isTypingComplete) {
         return (
-          <button
+          <span
             key={index}
-            type="button"
-            aria-label="Trigger capybara easter egg"
+            role="button"
+            tabIndex={0}
+            aria-label="e"
             onClick={(e) => {
               e.stopPropagation()
               const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
@@ -46,10 +71,19 @@ export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) 
               const y = -(centerY / window.innerHeight) * 2 + 1
               onEasterEgg?.(x, y)
             }}
-            className="inline cursor-pointer pointer-events-auto bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent transition-transform duration-150 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault()
+                const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+                const x = ((rect.left + rect.width / 2) / window.innerWidth) * 2 - 1
+                const y = -((rect.top + rect.height / 2) / window.innerHeight) * 2 + 1
+                onEasterEgg?.(x, y)
+              }
+            }}
+            className="cursor-pointer pointer-events-auto focus-visible:outline-none"
           >
             {char}
-          </button>
+          </span>
         )
       }
       return <span key={index}>{char}</span>
@@ -61,8 +95,8 @@ export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) 
       <p className="mb-3 sm:mb-4 font-light tracking-[0.28em] uppercase text-xs sm:text-sm md:text-base bg-gradient-to-r from-primary/90 via-secondary/90 to-accent/90 bg-clip-text text-transparent">
         Geuel John Rivera · This is
       </p>
-      <h1 className="inline-flex items-center justify-center text-5xl sm:text-7xl md:text-9xl font-bold font-mono tracking-tight drop-shadow-[0_0_40px_rgba(225,120,40,0.35)] dark:drop-shadow-[0_0_40px_rgba(68,255,136,0.5)]">
-        <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+      <h1 className="inline-flex items-center justify-center text-5xl sm:text-7xl md:text-9xl font-bold font-mono tracking-[-0.03em] drop-shadow-[0_0_40px_rgba(225,120,40,0.35)] dark:drop-shadow-[0_0_40px_rgba(68,255,136,0.5)]">
+        <span className="heading-gradient-hover pointer-events-auto cursor-default">
           {renderText()}
         </span>
         <span
@@ -75,29 +109,32 @@ export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) 
       <div className="mt-6 sm:mt-8 max-w-2xl mx-auto">
         <div className="dark-card-rim backdrop-blur-xl backdrop-saturate-180 bg-background/55 dark:bg-background/70 rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 border border-primary/25 shadow-[0_0_30px_rgba(225,120,40,0.1)] dark:shadow-[0_0_30px_rgba(68,255,136,0.12)]">
           <p className="text-sm sm:text-base md:text-lg font-light leading-relaxed text-foreground/90">
-            BS Computer Science @ PUP — building{" "}
-            <span className="font-medium text-primary">AI/ML &amp; Computer Vision</span> systems,{" "}
-            <span className="font-medium text-primary">full-stack web apps</span>, and custom languages shipped to
-            production.
+            {BIO_TOKENS.map((tok, i) => (
+              <span
+                key={i}
+                style={{ animationDelay: `${0.18 + i * 0.028}s` }}
+                className={`word-reveal mr-1.5 ${tok.accent ? "font-medium text-primary" : ""}`}
+              >
+                {tok.text}
+              </span>
+            ))}
           </p>
         </div>
       </div>
 
-      {/* Quick touch-friendly actions */}
+      {/* Quick touch-friendly actions with Starter-Brain Rim Glow primary CTA */}
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
-        <Button
-          size="lg"
-          onClick={onExploreProjects}
-          className="min-h-11 px-5 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform"
-        >
-          Explore Projects
-          <ArrowDown className="ml-2 h-4 w-4" />
-        </Button>
+        <button type="button" onClick={onExploreProjects} className="rim-glow-btn cursor-pointer">
+          <span className="rim-glow-inner">
+            Explore Projects
+            <ArrowDown className="ml-2 h-4 w-4" />
+          </span>
+        </button>
         <Button
           size="lg"
           variant="outline"
           asChild
-          className="min-h-11 px-5 bg-background/60 backdrop-blur-md border-primary/35 hover:bg-primary/10 hover:border-primary active:scale-[0.98] transition-transform"
+          className="min-h-11 rounded-full px-5 bg-background/60 backdrop-blur-md backdrop-saturate-180 border-primary/35 hover:bg-primary/10 hover:border-primary active:scale-[0.98] transition-transform"
         >
           <a href="/RIVERA_Resume.pdf" target="_blank" rel="noopener noreferrer">
             <FileText className="mr-2 h-4 w-4 text-primary" />

@@ -16,7 +16,7 @@ export default function ProjectsPage() {
       <main className="py-12 sm:py-16 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <div className="reveal reveal-1 mb-8 sm:mb-10">
-            <h1 className="text-4xl sm:text-5xl font-bold mb-3 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <h1 className="heading-gradient-hover inline-block text-4xl sm:text-5xl font-bold tracking-[-0.03em] mb-3">
               All Projects
             </h1>
             <p className="text-muted-foreground text-base sm:text-lg max-w-2xl">

@@ -44,8 +44,8 @@ export function ProjectsExplorer() {
         })}
       </div>
 
-      {/* Responsive project cards with always-visible previews (touch & desktop friendly) */}
-      <ul className="space-y-5">
+      {/* Responsive project cards with always-visible previews + blurred category switch */}
+      <ul key={selected} className="blur-slide-in space-y-5">
         {filtered.map((project, i) => (
           <li
             key={project.slug}

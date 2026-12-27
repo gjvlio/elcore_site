@@ -1,7 +1,38 @@
 "use client"
 
-import { useState } from "react"
-import { Play, Loader2 } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Play } from "lucide-react"
+
+// Starter-Brain 01#8 — 3x3 Dot Matrix Spiral Loader frames
+const SPIRAL_FRAMES = [[0, 1], [1, 2], [2, 5], [5, 8], [8, 7], [7, 6], [6, 3], [3, 0], [4]]
+
+function DotMatrixLoader() {
+  const [frame, setFrame] = useState(0)
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setFrame((f) => (f + 1) % SPIRAL_FRAMES.length)
+    }, 120)
+    return () => window.clearInterval(id)
+  }, [])
+
+  const active = SPIRAL_FRAMES[frame]
+  return (
+    <div className="grid grid-cols-3 gap-1.5" role="status" aria-label="Waking server">
+      {Array.from({ length: 9 }).map((_, i) => {
+        const lit = active.includes(i)
+        return (
+          <span
+            key={i}
+            className={`h-2 w-2 rounded-full transition-all duration-150 ${
+              lit ? "scale-110 bg-primary opacity-100 shadow-[0_0_8px_var(--primary)]" : "scale-90 bg-primary/25 opacity-45"
+            }`}
+          />
+        )
+      })}
+    </div>
+  )
+}
 
 /**
  * Click-to-load iframe for an embeddable web game (e.g. a HuggingFace Space).
@@ -26,6 +57,7 @@ export function GameEmbed({
     >
       {!launched ? (
         <button
+          type="button"
           onClick={() => setLaunched(true)}
           className="group flex h-full w-full flex-col items-center justify-center gap-4 p-12 text-center transition-colors hover:bg-muted/30"
         >
@@ -40,9 +72,9 @@ export function GameEmbed({
       ) : (
         <>
           {!loaded && (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-card">
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="text-sm text-muted-foreground">Waking the server… first load can take ~30s.</p>
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-card">
+              <DotMatrixLoader />
+              <p className="text-sm font-mono text-muted-foreground">Waking server… first load can take ~30s.</p>
             </div>
           )}
           <iframe

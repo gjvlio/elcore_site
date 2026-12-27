@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { ProjectCard } from "@/components/project-card"
 import { projects } from "@/lib/projects"
 
@@ -14,7 +13,7 @@ export function ProjectsSection() {
           <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
             // Selected Work
           </p>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-3 sm:mb-4 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+          <h2 className="heading-gradient-hover inline-block text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-3 sm:mb-4">
             Featured Projects
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
@@ -30,16 +29,12 @@ export function ProjectsSection() {
         </div>
 
         <div className="text-center mt-10 sm:mt-12">
-          <Button
-            size="lg"
-            className="min-h-12 px-6 bg-primary hover:bg-primary/90 text-primary-foreground group active:scale-[0.98] transition-transform"
-            asChild
-          >
-            <Link href="/projects">
+          <Link href="/projects" className="rim-glow-btn group">
+            <span className="rim-glow-inner min-h-12 px-6">
               View All {projects.length} Projects
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </Button>
+            </span>
+          </Link>
         </div>
       </div>
     </section>
