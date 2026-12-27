@@ -851,7 +851,7 @@ export async function askCapy(
     )
   ) {
     return {
-      text: `It's pronounced "geh-well" — like "get well soon", just drop the "t"! (Friends at school just call him "el" because nobody nails it on the first try.) Click play below or listen up — playing it now!`,
+      text: `It's pronounced "Gewel" (/ˈɡɛ.wɛl/) — like "get well soon", just drop the "t"! (Friends at school just call him "el" because nobody nails it on the first try.) Click play below or listen up — playing it now!`,
       action: { type: "pronounce-name" },
       suggestions: ["Why 'elcore.'?", "Hobbies & music?", "Who is Geuel?"],
       source: activeSource,

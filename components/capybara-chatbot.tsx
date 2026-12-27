@@ -88,16 +88,12 @@ export function CapybaraChatbot() {
   }
 
   const speakName = () => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return
+    if (typeof window === "undefined") return
     try {
-      window.speechSynthesis.cancel()
-      const utter = new SpeechSynthesisUtterance("Geh-well")
-      utter.lang = "en-US"
-      utter.rate = 0.88
-      utter.pitch = 1.0
-      window.speechSynthesis.speak(utter)
+      const audio = new Audio("/geuel.mp3")
+      void audio.play().catch(() => undefined)
     } catch {
-      // Ignore speech synthesis errors on restricted browsers
+      // Ignore playback errors on restricted browsers
     }
   }
 
@@ -442,7 +438,7 @@ export function CapybaraChatbot() {
                     className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-primary/45 bg-primary/15 hover:bg-primary/25 px-3 py-1 text-[11px] font-mono text-primary transition-colors cursor-pointer"
                   >
                     <Volume2 className="h-3.5 w-3.5" />
-                    <span>Hear &ldquo;Geh-well&rdquo;</span>
+                    <span>Hear &ldquo;Gewel&rdquo;</span>
                   </button>
                 )}
 

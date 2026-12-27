@@ -140,16 +140,13 @@ export function AboutInteractive() {
   const [speaking, setSpeaking] = useState(false)
 
   const handlePronounce = () => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return
+    if (typeof window === "undefined") return
     try {
-      window.speechSynthesis.cancel()
-      const utter = new SpeechSynthesisUtterance("Geh-well")
-      utter.lang = "en-US"
-      utter.rate = 0.88
-      utter.onstart = () => setSpeaking(true)
-      utter.onend = () => setSpeaking(false)
-      utter.onerror = () => setSpeaking(false)
-      window.speechSynthesis.speak(utter)
+      const audio = new Audio("/geuel.mp3")
+      setSpeaking(true)
+      audio.onended = () => setSpeaking(false)
+      audio.onerror = () => setSpeaking(false)
+      void audio.play().catch(() => setSpeaking(false))
     } catch {
       setSpeaking(false)
     }
@@ -181,11 +178,11 @@ export function AboutInteractive() {
               <button
                 type="button"
                 onClick={handlePronounce}
-                aria-label="Hear how to pronounce Geuel (geh-well)"
+                aria-label="Hear how to pronounce Geuel (Gewel)"
                 className="inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 hover:bg-primary/20 px-2.5 py-0.5 text-xs font-mono text-primary transition-colors cursor-pointer"
               >
                 <Volume2 className={`h-3.5 w-3.5 ${speaking ? "animate-pulse" : ""}`} />
-                <span>/geh-well/</span>
+                <span>/ˈɡɛ.wɛl/</span>
                 <span className="text-muted-foreground">· &ldquo;el&rdquo;</span>
               </button>
               <span className="text-[11px] font-mono text-muted-foreground">

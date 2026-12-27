@@ -219,7 +219,8 @@ export const PROFILE_DOCS: KnowledgeDoc[] = [
       "pronounce",
       "pronunciation",
       "say",
-      "geh-well",
+      "gewel",
+      "ge-wel",
       "el",
       "nickname",
       "hobbies",
@@ -248,7 +249,7 @@ export const PROFILE_DOCS: KnowledgeDoc[] = [
       "personality",
     ],
     content:
-      "Geuel is pronounced 'geh-well' (like 'get well soon' without the t — friends just call him 'el'). He's a detail-obsessed night-owl tinkerer who watches video essays, horror podcasts, and movies, reads manga/manhwa, and plays Souls-likes (Elden Ring, Black Myth: Wukong) & Genshin Impact. Outside code, he's the main vocalist of @misisjones on IG, recently picked up piano, shuffles 1.5k liked 70s soft rock & classic OPM songs on Spotify, and runs on black coffee, instant noodles, and Dokito Burger.",
+      "Geuel is pronounced 'Gewel' (/ge-wel/, like 'get well soon' without the t — friends just call him 'el'). He's a detail-obsessed night-owl tinkerer who watches video essays, horror podcasts, and movies, reads manga/manhwa, and plays Souls-likes (Elden Ring, Black Myth: Wukong) & Genshin Impact. Outside code, he's the main vocalist of @misisjones on IG, recently picked up piano, shuffles 1.5k liked 70s soft rock & classic OPM songs on Spotify, and runs on black coffee, instant noodles, and Dokito Burger.",
   },
   {
     id: "personal-story",
