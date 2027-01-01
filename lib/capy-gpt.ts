@@ -156,8 +156,8 @@ function encodeText(m: LoadedCapyGPT, text: string): number[] {
   return ids
 }
 
-const NO_SPACE_BEFORE = new Set([".", ",", "!", "?", ":", ";", ")", "]", "%"])
-const NO_SPACE_AFTER = new Set(["(", "[", "*"])
+const NO_SPACE_BEFORE = new Set([".", ",", "!", "?", ":", ";", ")", "]", "%", "'"])
+const NO_SPACE_AFTER = new Set(["(", "[", "*", "@", "'"])
 
 function decodeIds(m: LoadedCapyGPT, ids: number[]): string {
   let out = ""
@@ -168,13 +168,15 @@ function decodeIds(m: LoadedCapyGPT, ids: number[]): string {
       out = tok
     } else if (tok === "+" && /\d$/.test(out) && !out.includes(".")) {
       out += tok
+    } else if (tok === "'" && (out.endsWith("(") || out.endsWith(" "))) {
+      out += tok
     } else if (NO_SPACE_BEFORE.has(tok) || NO_SPACE_AFTER.has(out[out.length - 1])) {
       out += tok
     } else {
       out += " " + tok
     }
   }
-  return out
+  return out.replace(/\(\s+'/g, "('").replace(/'\s+\)/g, "')")
 }
 
 function rmsNorm(x: Float32Array, w: Float32Array): Float32Array {

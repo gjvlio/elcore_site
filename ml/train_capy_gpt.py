@@ -59,8 +59,8 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "what kind of developer is geuel",
             ],
             [
-                "Geuel John Rivera (elcore.) is a graduating BSCS student at PUP ('27), DOST-SEI Merit Scholar, and former Full Stack SWE Intern at LexMeet Inc. Based in San Pedro City, Laguna, he builds AI/ML, computer vision, full-stack web apps, and custom languages.",
-                "Geuel (aka elcore.) is a PUP BS Computer Science senior, DOST scholar, and former LexMeet SWE intern from San Pedro City, Laguna. He ships real AI/CV models, production web apps, and systems tooling.",
+                "Geuel (friends call him 'el') is a graduating Computer Science senior at PUP and a DOST scholar from San Pedro, Laguna. He recently interned as a software developer at LexMeet, and loves building smart AI tools, clean websites, and fun side projects like me!",
+                "That's Geuel John Rivera — aka elcore. He's a graduating CS student at PUP, DOST scholar, and former LexMeet developer intern who loves tinkering with AI, camera-vision apps, and full-stack websites.",
             ],
         ),
         (
@@ -72,7 +72,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "kwento mo naman si geuel",
             ],
             [
-                "Si Geuel John Rivera (elcore.) ay graduating BSCS student sa PUP ('27), DOST-SEI Merit Scholar, at dating Full Stack SWE Intern sa LexMeet Inc. Taga San Pedro City, Laguna siya at gumagawa ng AI/ML, computer vision, at full-stack web apps.",
+                "Si Geuel ('el') ay graduating Computer Science student sa PUP, DOST scholar, at dating developer intern sa LexMeet. Taga San Pedro, Laguna siya at mahilig gumawa ng mga AI apps, websites, at mga cool na side projects tulad ko!",
             ],
         ),
         # ---- EXPERIENCE ----
@@ -88,8 +88,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "tell me about his career history",
             ],
             [
-                "Geuel completed a 300-hour Full Stack SWE Internship at LexMeet Inc. (Pasig City, July-Sept 2026). He shipped 7+ CMS-driven web pages, built the 6-module LexWeb Admin dashboard, led QA tracking across 4 teams resolving 18+ bugs, and reviewed cross-team PRs.",
-                "At LexMeet Inc. (300 hrs, July-Sept 2026), Geuel worked as a Full Stack SWE Intern — shipping 7+ dynamic CMS pages, building the LexWeb Admin portal, and resolving 18+ bugs across 4 engineering teams. Earlier he also handled data & payroll workflows at Jobcrest Inc.",
+                "Geuel spent 300 hours as a Software Developer Intern at LexMeet Inc. in Pasig (July-Sept 2026). He built 7+ live web pages, helped create their main admin dashboard, and tracked down 18+ bugs across 4 engineering teams!",
             ],
         ),
         (
@@ -100,7 +99,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "may work experience na ba si geuel",
             ],
             [
-                "Nag-intern si Geuel ng 300 hours bilang Full Stack SWE Intern sa LexMeet Inc. (Pasig, July-Sept 2026). Gumawa siya ng 7+ CMS web pages, nag-build ng LexWeb Admin dashboard, nag-fix ng 18+ bugs across 4 teams, at nag-review ng PRs.",
+                "Nag-intern si Geuel ng 300 hours sa LexMeet Inc. sa Pasig (July-Sept 2026). Gumawa siya ng 7+ live web pages, nag-build ng admin dashboard, at nag-ayos ng 18+ bugs kasama ang 4 dev teams!",
             ],
         ),
         (
@@ -111,7 +110,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "naging team lead na ba siya",
             ],
             [
-                "Yes — Geuel led a 4-person team as Project Lead on E-Tala (live Laravel enrollment platform on Render), led a sub-team on Polymart, and coordinated QA tracking across 4 engineering teams during his LexMeet SWE internship.",
+                "Yep! He led a 4-person team building E-Tala (a real school enrollment website that's live today), led a sub-team for Polymart, and helped coordinate bug-fixing across 4 teams during his LexMeet internship.",
             ],
         ),
         # ---- EDUCATION ----
@@ -126,7 +125,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "what orgs is he part of",
             ],
             [
-                "Geuel is pursuing BS Computer Science at PUP (Class of 2027) and is a DOST-SEI Merit Scholar. His coursework covers ML/AI, Computer Vision, Automata Theory, DSA, and OS, and he is active in AWS Cloud Club PUP and GDG PUP.",
+                "He's a graduating BS Computer Science student at PUP (Class of 2027) and a DOST Merit Scholar! Outside class, he hangs out and learns with AWS Cloud Club PUP and Google Developer Groups PUP.",
             ],
         ),
         (
@@ -137,7 +136,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "dost scholar ba si geuel",
             ],
             [
-                "BS Computer Science student si Geuel sa PUP (graduating 2027) at DOST-SEI Merit Scholar. Active din siya sa AWS Cloud Club PUP at Google Developer Groups (GDG) PUP.",
+                "BS Computer Science student si Geuel sa PUP (graduating 2027) at DOST Merit Scholar! Active din siya sa AWS Cloud Club PUP at Google Developer Groups PUP.",
             ],
         ),
         # ---- SKILLS ----
@@ -152,7 +151,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "what stck does he use",
             ],
             [
-                "Geuel's core stack spans AI/Vision (PyTorch, Hugging Face, OpenCV, MediaPipe, Whisper, Wav2Vec 2.0, BERT, ViT), Frontend (React, Next.js, TypeScript, Tailwind, Vite), Backend/Data (FastAPI, Flask, Laravel 13, Node.js, MySQL, PostgreSQL, Supabase, Redis), and Infra (C/C11, Java, Docker, Linux).",
+                "He's comfortable on both sides of the fence — Python & PyTorch for AI and camera-vision apps, plus React, Next.js, TypeScript, Laravel, FastAPI, and SQL databases for full websites. Basically, he can build the brains AND the interface.",
             ],
         ),
         (
@@ -162,7 +161,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "ano mga tech stack ni geuel",
             ],
             [
-                "Oo! Solid si Geuel sa Python, PyTorch, OpenCV, at Hugging Face para sa AI/CV, plus React, Next.js, TypeScript, Tailwind, FastAPI, Laravel 13, MySQL, PostgreSQL, Supabase, Redis, at Docker para sa full-stack.",
+                "Oo naman! Gamay niya ang Python at PyTorch para sa AI, tapos React, Next.js, TypeScript, Laravel, FastAPI, at databases para sa mga websites. Kayang-kaya niya pareho ang frontend at backend.",
             ],
         ),
         # ---- CONTACT ----
@@ -177,7 +176,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "paano ma contact si geuel",
             ],
             [
-                "Geuel is open to software engineering, full-stack, and AI/ML roles! Email him at gjrvlio.dev@gmail.com, browse his repos at github.com/gjvlio, or open his updated Resume PDF right on this site.",
+                "Geuel is open to software engineering, web dev, and AI/ML roles! Best way to reach him is email at gjrvlio.dev@gmail.com — or you can check his GitHub (@gjvlio) and grab his Resume PDF right here.",
             ],
         ),
         # ---- LATEST PROJECT ----
@@ -190,7 +189,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "show me his recent projects",
             ],
             [
-                "Geuel's newest & top featured builds are DeepSentinel (tri-modal deepfake forensics thesis, 0.8749 ROC-AUC), ChainGate (passwordless OAuth 2.0 + SIWE + AI threat engine), and E-Tala (live Laravel 13 SHS enrollment platform in production on Render).",
+                "His newest flagship builds are DeepSentinel (an AI detector that catches deepfake videos), ChainGate (password-free wallet login with an AI bot blocker), and E-Tala (a live online enrollment system for a senior high school).",
             ],
         ),
         (
@@ -202,7 +201,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "alin ang pinaka bagong gawa niya",
             ],
             [
-                "Pinaka-updated at flagship builds ni Geuel ngayon: DeepSentinel (tri-modal deepfake thesis, 0.8749 ROC-AUC), ChainGate (passwordless OAuth 2.0 + SIWE + AI bot defense), at E-Tala (live Laravel 13 enrollment system sa Render).",
+                "Pinakabagong flagship projects ni Geuel: DeepSentinel (AI na nakakahuli ng deepfake videos), ChainGate (passwordless login na may AI anti-bot), at E-Tala (live online enrollment website para sa senior high school).",
             ],
         ),
         # ---- AI PROJECTS ----
@@ -214,7 +213,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "what computer vision projects has he done",
             ],
             [
-                "Geuel's AI/ML & Computer Vision builds: DeepSentinel (0.8749 ROC-AUC tri-modal deepfake forensics thesis), Snake & Lenders (PyTorch PPO RL agent with 61.5% win rate vs Expectimax), and Vocabella (MediaPipe webcam hand-tracked harmony looper).",
+                "His favorite AI & camera-vision builds are DeepSentinel (spots deepfake videos by reading voice + face cues), Snake & Lenders (a smart game-playing AI you can battle in your browser), and Vocabella (wave your hands on webcam to play chords and loop songs!).",
             ],
         ),
         (
@@ -228,7 +227,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "ano yung thesis niya",
             ],
             [
-                "DeepSentinel is Geuel's PUP BSCS undergraduate thesis — a tri-modal deepfake forensics framework fusing Wav2Vec 2.0, Whisper+BERT, and ViT-Base+Temporal GRU through a 299-D Compact Bilinear Pooling bottleneck. It hits 0.8749 ROC-AUC on FakeAVCeleb v1.2 and 97.10% accuracy on FSGAN-Wav2Lip compound attacks.",
+                "DeepSentinel is Geuel's college thesis and personal favorite! It spots AI deepfake videos by checking if someone's voice tone, words, and facial expressions actually match up — catching 97% of tough lip-sync fakes.",
             ],
         ),
         (
@@ -239,7 +238,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "can i play snake and lenders",
             ],
             [
-                "Snake & Lenders is a strategic Snakes & Ladders game with a sabotage economy and a server-authoritative Flask engine. Geuel trained a PyTorch PPO agent (Stable-Baselines3 + Gymnasium, 1.5M steps) reaching a 61.5% win rate against Expectimax — playable live on Hugging Face Spaces.",
+                "Snake & Lenders is a strategic twist on Snakes & Ladders where you spend points to sabotage opponents! Geuel trained a game-playing AI over 1.5 million practice steps that beats the standard bot 61.5% of the time — and you can actually play it right on this site.",
             ],
         ),
         (
@@ -249,7 +248,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "hand tracking mediapipe project",
             ],
             [
-                "Vocabella is a browser harmony looper built with Next.js, MediaPipe HandLandmarker, and the Web Audio API. Webcam hand gestures select polyphonic chords while fist gestures commit synced multi-track audio and video loops with 5 real-time synth FX.",
+                "Vocabella turns your webcam into a musical instrument! You move and pinch your hands in the air to pick piano chords, then close your fist to record and layer synced vocal + video loops right in the browser.",
             ],
         ),
         # ---- WEB & BACKEND PROJECTS ----
@@ -261,7 +260,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "which projects are live",
             ],
             [
-                "Geuel shipped multiple live web systems: E-Tala (Laravel 13 SHS enrollment platform live on Render), LexWeb Admin Portal (React 18 + Vite on Vercel), LexMeet Rizal Law Office (Figma-to-React on Vercel), plus Moviebox (3NF MySQL + triggers) and Tugma (FastAPI).",
+                "Yes, he has real live sites! Check out E-Tala (a senior high school enrollment portal), LexWeb Admin & Rizal Law Office (built during his LexMeet internship), plus Moviebox (movie review app) and Tugma (a job-matching site).",
             ],
         ),
         (
@@ -272,7 +271,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "laravel enrollment platform",
             ],
             [
-                "E-Tala is a production Senior High School enrollment system built with Laravel 13, PHP 8.3, MySQL 8, Docker, and SendGrid, deployed live on Render. Geuel led the 4-person team, building auth, admission-to-enrollment pipelines, auto scheduling, and registrar audit logs.",
+                "E-Tala is a live online enrollment platform for a senior high school! Geuel led a 4-person team to build the whole flow — from student applications and document uploads to automatic class schedules and registrar approvals.",
             ],
         ),
         (
@@ -283,7 +282,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "mysql triggers and 3nf schema",
             ],
             [
-                "On Moviebox (a movie & soundtrack review platform), Geuel served as Database Administrator — designing a 3NF MySQL schema across movies, albums, reviews, and roles, authoring SQL triggers, and building a repository-pattern DAL for the Express/Node API.",
+                "Moviebox is a movie and soundtrack review platform where Geuel managed the entire database — organizing movies, soundtracks, actors, and user reviews cleanly in MySQL so everything stays fast and consistent.",
             ],
         ),
         (
@@ -295,7 +294,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "tell me about lexweb admin",
             ],
             [
-                "Geuel's backend & full-stack builds include Tugma (FastAPI job-matching platform with custom from-scratch hashing and JWT/OTP auth), Polymart (Java Swing + SQLite PUP campus marketplace), and LexWeb Admin (React 18 + Vite admin dashboard on Vercel).",
+                "He also built Tugma (a Filipino job-matching app with custom search speedups), Polymart (a desktop marketplace app for PUP students to schedule campus meetups), and LexWeb Admin (an operations dashboard for LexMeet).",
             ],
         ),
         # ---- SYSTEMS & LANGUAGES ----
@@ -307,7 +306,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "passwordless oauth ethereum project",
             ],
             [
-                "ChainGate is a passwordless OAuth 2.0 middleware powered by Sign-In with Ethereum (SIWE) wallet signatures via MetaMask and a real-time AI bot/replay threat engine backed by Redis and Supabase, built in a TypeScript/Node.js pnpm monorepo.",
+                "ChainGate lets websites log people in securely using a crypto wallet instead of passwords — paired with a real-time AI guard that spots and blocks bots or fake login attempts.",
             ],
         ),
         (
@@ -318,7 +317,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "systems and language projects",
             ],
             [
-                "Setra is Geuel's custom domain-specific programming language for discrete math — supporting sets (union, intersect, powerset), relations, and graph traversals (BFS/DFS) with a from-scratch lexer, recursive parser, and strong static type system.",
+                "Setra is Geuel's very own mini programming language! He designed it from scratch so students can write clean, readable code for discrete math problems like sets, relations, and graph paths.",
             ],
         ),
         # ---- ALL PROJECTS & META ----
@@ -332,7 +331,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "ano lahat ng projects ni geuel",
             ],
             [
-                "Geuel has shipped 11 projects across AI/ML (DeepSentinel, Snake & Lenders, Vocabella), Systems & Languages (ChainGate, Setra), Full-Stack (E-Tala, LexWeb Admin, LexMeet G5), and Backend/Data (Moviebox, Tugma, Polymart). Click any project page for live demos.",
+                "Geuel has 11 shipped projects covering AI & camera vision (DeepSentinel, Snake & Lenders, Vocabella), security & custom languages (ChainGate, Setra), and live websites (E-Tala, LexWeb Admin, Moviebox, Tugma, Polymart). Tap any link to watch real demos!",
             ],
         ),
         (
@@ -344,7 +343,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "are you using gemini or chatgpt",
             ],
             [
-                "Zero Gemini, zero ChatGPT, zero external APIs! I run 100% locally in your browser using two from-scratch PyTorch models Geuel trained on CUDA: CapyBrainNet-v3 (1.44M-param router/guardrail) + CapyGPT-v1 (4-layer Causal Transformer LLM) in Int8 binary.",
+                "Zero ChatGPT, zero Gemini, zero paid APIs! Geuel actually trained my little brain from scratch in PyTorch so I run 100% right inside your browser — fast, private, and completely free.",
             ],
         ),
         # ---- PERSONAL VIBE, HOBBIES, STORY, LORE & TUNESCRIBE (Dedicated Topics!) ----
@@ -363,7 +362,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "ano nilalaro niya",
             ],
             [
-                "Geuel ('el') is a detail-obsessed night-owl tinkerer who plays Souls-likes (Elden Ring, Black Myth: Wukong) & Genshin Impact, watches video essays and horror podcasts, and reads manga/manhwa. He's also the main vocalist of @misisjones on IG, recently picked up piano, shuffles 1.5k liked 70s soft rock & OPM songs on Spotify, and runs on black coffee, instant noodles, and Dokito Burger.",
+                "Geuel is a night-owl tinkerer! Outside coding, he sings in a band (@misisjones), plays games like Elden Ring and Wukong, and binges video essays and manga. Tap a tag below if you want details on his music, games, or food!",
             ],
         ),
         (
@@ -379,7 +378,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "saan niya gusto magtrabaho",
             ],
             [
-                "Geuel grew up fascinated by early-2000s tech magazines and how websites work. AI/ML hooked him because training a model feels like raising a digital pet, and Computer Vision clicked back on Nintendo 3DS Face Raiders. He's open to remote or hybrid AI/ML + full-stack roles — dreaming of coding from a cozy cafe in Switzerland or New Zealand.",
+                "He got hooked on tech from early-2000s gadget magazines and wanting to know how websites work behind the scenes. AI clicked because training a model feels like raising a digital pet, and camera vision sparked from Nintendo 3DS Face Raiders! His dream is remote/hybrid AI & web work from a cozy cafe in Switzerland or New Zealand.",
             ],
         ),
         (
@@ -396,7 +395,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "ano susunod niyang project",
             ],
             [
-                "Geuel's personal favorite build is DeepSentinel — he was lead dev and spent over a year building it from scratch out of pure curiosity, which sparked his love for AI/ML. Next up is TuneScribe, his personal real-time music & lyrics transcriber project for musicians (tech stack kept secret for now!).",
+                "His personal favorite build is DeepSentinel — he led the project for over a year and learned AI from scratch doing it! Next up is TuneScribe, a personal project that listens to music and transcribes chords, riffs, and lyrics in real time for band players (keeping the tech stack secret for now!).",
             ],
         ),
         (
@@ -410,7 +409,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "bakit elcore pangalan niya",
             ],
             [
-                "'elcore.' evolved from Geuel's old handle 'miccosmos' (microcosmos) — el's core, el's world, a pocket universe for making breakthroughs. He's an OG capybara fan who channels their chill, patient energy — and even has a capybara plushie named Kopi wearing a little turtle bag!",
+                "'elcore.' came from his old handle 'miccosmos' (microcosmos) — basically el's core, el's pocket universe for building cool things! He's an OG capybara fan who loves their chill, unbothered vibe, and even has a capybara plushie named Kopi wearing a tiny turtle bag.",
             ],
         ),
         # ---- RECRUITER PITCH ----
@@ -424,7 +423,7 @@ def build_qa_corpus() -> list[tuple[str, str, str]]:
                 "bakit dapat i hire si geuel",
             ],
             [
-                "30-second pitch: Geuel is a graduating PUP BSCS DOST scholar and former LexMeet Full Stack SWE Intern (300 hrs) with 11 shipped projects — from a 0.8749 ROC-AUC tri-modal deepfake thesis to live Laravel/React production apps and a custom browser Transformer. Ready to ship real engineering.",
+                "Quick 30-second pitch: Geuel is a graduating PUP CS senior, DOST scholar, and former LexMeet developer intern (300 hrs) with 11 real shipped projects — from a 97%-accurate deepfake detector to live school & admin websites, plus his own custom browser AI. Curious, detail-oriented, and ready to ship.",
             ],
         ),
     ]

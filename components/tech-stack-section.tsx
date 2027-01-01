@@ -133,7 +133,7 @@ export function TechStackSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
-              // Stack &amp; Tooling
+              01 / Stack &amp; Tooling
             </p>
             <h2 className="heading-gradient-hover inline-block text-3xl sm:text-4xl font-bold tracking-[-0.025em]">
               Tech Stack
@@ -148,7 +148,7 @@ export function TechStackSection() {
                   key={cat}
                   type="button"
                   onClick={() => setSelected(cat)}
-                  className={`snap-start shrink-0 min-h-8 px-3 py-1 rounded-full text-xs font-mono border transition-colors active:scale-95 ${
+                  className={`snap-start shrink-0 min-h-10 px-3.5 py-1.5 rounded-full text-xs font-mono border transition-colors active:scale-95 cursor-pointer ${
                     active
                       ? "bg-primary text-primary-foreground border-primary"
                       : "bg-card/50 text-muted-foreground border-border/70 hover:border-primary/40 hover:text-foreground"

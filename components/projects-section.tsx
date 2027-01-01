@@ -3,36 +3,54 @@ import { ArrowRight } from "lucide-react"
 import { ProjectCard } from "@/components/project-card"
 import { projects } from "@/lib/projects"
 
-const featured = projects.slice(0, 4)
+const flagship = projects[0]
+const secondary = projects.slice(1, 4)
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-20 sm:py-24 px-4 sm:px-6">
+    <section id="projects" className="py-16 sm:py-24 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-10 sm:mb-14">
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
-            // Selected Work
-          </p>
-          <h2 className="heading-gradient-hover inline-block text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-3 sm:mb-4">
-            Featured Projects
-          </h2>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
-            Flagship work spanning multimodal deepfake forensics, Web3 OAuth security, full-stack platforms, and
-            reinforcement learning
-          </p>
+        {/* Left-aligned editorial header with right-aligned index rail */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 sm:mb-10 border-b border-border/60">
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
+              02 / Selected Work
+            </p>
+            <h2 className="heading-gradient-hover inline-block text-3xl sm:text-5xl font-bold tracking-[-0.025em]">
+              Featured Projects
+            </h2>
+          </div>
+
+          <div className="flex flex-col sm:items-end gap-1.5">
+            <p className="text-muted-foreground text-sm sm:text-base max-w-md md:text-right leading-relaxed">
+              Multimodal deepfake forensics, passwordless OAuth security, production web systems, and RL agents.
+            </p>
+            <span className="text-[11px] font-mono text-primary/80">
+              SHOWING 04 OF {String(projects.length).padStart(2, "0")} SHIPPED
+            </span>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {featured.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
+        {/* Asymmetric Editorial Bento: Flagship 2-col spotlight + 3-col secondary rail */}
+        <div className="space-y-6 sm:space-y-7">
+          {flagship && <ProjectCard project={flagship} featured indexLabel="01 · FLAGSHIP" />}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {secondary.map((project, idx) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                indexLabel={String(idx + 2).padStart(2, "0")}
+              />
+            ))}
+          </div>
         </div>
 
-        <div className="text-center mt-10 sm:mt-12">
+        <div className="flex justify-start sm:justify-end mt-10">
           <Link href="/projects" className="rim-glow-btn group">
             <span className="rim-glow-inner min-h-12 px-6">
-              View All {projects.length} Projects
-              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              Explore All {projects.length} Projects
+              <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </span>
           </Link>
         </div>

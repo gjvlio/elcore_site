@@ -6,6 +6,8 @@ import {
   ArrowUpRight,
   Award,
   Briefcase,
+  ChevronLeft,
+  ChevronRight,
   Cpu,
   FileText,
   Github,
@@ -301,17 +303,17 @@ export function AboutInteractive() {
         </div>
       </div>
 
-      {/* Interactive Section Switcher */}
+      {/* Interactive Section Switcher — single-line whitespace-nowrap on every viewport */}
       <div className="reveal reveal-3">
         <div
           role="tablist"
           aria-label="About sections"
-          className="inline-flex w-full sm:w-auto items-center gap-1.5 overflow-x-auto no-scrollbar rounded-2xl border border-border/80 bg-card/60 p-1.5 backdrop-blur-md"
+          className="inline-flex w-full sm:w-auto items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar rounded-2xl border border-border/80 bg-card/60 p-1.5 backdrop-blur-md"
         >
           {[
-            { id: "experience" as AboutTab, label: "Experience", icon: Briefcase },
-            { id: "focus" as AboutTab, label: "Focus & Builds", icon: Cpu },
-            { id: "education" as AboutTab, label: "Education & Awards", icon: GraduationCap },
+            { id: "experience" as AboutTab, label: "Experience", shortLabel: "Experience", icon: Briefcase },
+            { id: "focus" as AboutTab, label: "Focus & Builds", shortLabel: "Focus", icon: Cpu },
+            { id: "education" as AboutTab, label: "Education & Awards", shortLabel: "Education", icon: GraduationCap },
           ].map((tab) => {
             const Icon = tab.icon
             const active = activeTab === tab.id
@@ -322,14 +324,15 @@ export function AboutInteractive() {
                 aria-selected={active}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 sm:flex-initial shrink-0 inline-flex items-center justify-center gap-2 min-h-10 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium transition-all active:scale-95 ${
+                className={`flex-1 sm:flex-initial shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium transition-all active:scale-95 cursor-pointer ${
                   active
                     ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-background/50"
+                    : "text-muted-foreground hover:text-foreground hover:bg-background/60"
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{tab.label}</span>
+                <Icon aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
+                <span className="sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
               </button>
             )
           })}
@@ -340,27 +343,63 @@ export function AboutInteractive() {
       <div key={activeTab} className="blur-slide-in">
         {activeTab === "experience" && (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-            {/* Left Role Selector */}
-            <div className="md:col-span-4 flex md:flex-col gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0 snap-x">
-              {EXPERIENCES.map((exp) => {
-                const isSelected = exp.id === selectedExp.id
-                return (
+            {/* Left Role Selector + Mobile Scroll Affordance */}
+            <div className="md:col-span-4 space-y-2.5">
+              {/* Mobile-only scroll affordance bar (clear 1/3 indicator + Prev/Next arrows) */}
+              <div className="flex md:hidden items-center justify-between gap-2 px-0.5">
+                <span className="text-[11px] font-mono text-muted-foreground">
+                  <span className="text-primary font-semibold">
+                    0{EXPERIENCES.findIndex((e) => e.id === selectedExp.id) + 1}
+                  </span>{" "}
+                  / 0{EXPERIENCES.length} · swipe or tap roles
+                </span>
+                <div className="flex items-center gap-1">
                   <button
-                    key={exp.id}
                     type="button"
-                    onClick={() => setSelectedExpId(exp.id)}
-                    className={`snap-start shrink-0 md:shrink text-left rounded-xl border p-3.5 sm:p-4 transition-all active:scale-[0.99] min-w-[210px] md:min-w-0 ${
-                      isSelected
-                        ? "border-primary/60 bg-primary/10 shadow-sm"
-                        : "border-border/70 bg-card/50 hover:border-primary/35 hover:bg-card/80"
-                    }`}
+                    aria-label="Previous role"
+                    onClick={() => {
+                      const idx = EXPERIENCES.findIndex((e) => e.id === selectedExp.id)
+                      setSelectedExpId(EXPERIENCES[(idx - 1 + EXPERIENCES.length) % EXPERIENCES.length].id)
+                    }}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border/80 bg-card/70 text-foreground hover:border-primary/50 hover:text-primary active:scale-95 transition-colors cursor-pointer"
                   >
-                    <p className="text-xs font-mono text-primary/90 mb-0.5">{exp.period}</p>
-                    <p className="text-sm font-semibold text-foreground">{exp.org}</p>
-                    <p className="text-xs text-muted-foreground truncate mt-0.5">{exp.role}</p>
+                    <ChevronLeft aria-hidden="true" className="h-4 w-4" />
                   </button>
-                )
-              })}
+                  <button
+                    type="button"
+                    aria-label="Next role"
+                    onClick={() => {
+                      const idx = EXPERIENCES.findIndex((e) => e.id === selectedExp.id)
+                      setSelectedExpId(EXPERIENCES[(idx + 1) % EXPERIENCES.length].id)
+                    }}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border/80 bg-card/70 text-foreground hover:border-primary/50 hover:text-primary active:scale-95 transition-colors cursor-pointer"
+                  >
+                    <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex md:flex-col gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0 snap-x">
+                {EXPERIENCES.map((exp) => {
+                  const isSelected = exp.id === selectedExp.id
+                  return (
+                    <button
+                      key={exp.id}
+                      type="button"
+                      onClick={() => setSelectedExpId(exp.id)}
+                      className={`snap-start shrink-0 md:shrink text-left rounded-xl border p-3.5 sm:p-4 transition-all active:scale-[0.99] w-[78vw] max-w-[260px] md:w-auto md:max-w-none cursor-pointer ${
+                        isSelected
+                          ? "border-primary/60 bg-primary/10 shadow-sm"
+                          : "border-border/70 bg-card/50 hover:border-primary/35 hover:bg-card/80"
+                      }`}
+                    >
+                      <p className="text-xs font-mono text-primary/90 mb-0.5">{exp.period}</p>
+                      <p className="text-sm font-semibold text-foreground">{exp.org}</p>
+                      <p className="text-xs text-muted-foreground truncate mt-0.5">{exp.role}</p>
+                    </button>
+                  )
+                })}
+              </div>
             </div>
 
             {/* Right Interactive Role Detail Panel */}

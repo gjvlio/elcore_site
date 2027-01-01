@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
-import { ArrowUpRight, CornerDownLeft, Volume2, X } from "lucide-react"
+import { ArrowUpRight, CornerDownLeft, Info, Volume2, X } from "lucide-react"
 import { CapybaraMascot, type CapybaraMood } from "@/components/capybara-mascot"
 import { askCapy, getActiveEngineLabel, type CapyAction, type CapyReply, type LocalLLMHistoryTurn } from "@/lib/capy-engine"
 import { QUICK_PROMPTS } from "@/lib/capy-knowledge"
@@ -26,7 +26,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: "welcome",
     role: "capy",
-    text: `*hops out of the hot tub & straightens bow tie*\n\nalright, i'm clocked in. ask me about Geuel's ${projects.length} projects, his LexMeet internship, or stack — or tell me to flip dark mode / copy his email. just don't waste my dry-cleaning bill on off-topic stuff.`,
+    text: `*hops out of the hot tub & fixes bow tie*\n\nHey! I'm Capy. Ask me anything about Geuel — his ${projects.length} projects, hobbies, internship, or how to reach him. You can also tap any question below to jump right in!`,
   },
 ]
 
@@ -47,6 +47,7 @@ export function CapybaraChatbot() {
   const [isSmacking, setIsSmacking] = useState(false)
   const [exploitPhase, setExploitPhase] = useState<"idle" | "glitching" | "rewinding" | "laughing">("idle")
   const [grumpyHint, setGrumpyHint] = useState<string | null>(null)
+  const [showDevStats, setShowDevStats] = useState(false)
   const [suggestions, setSuggestions] = useState<string[]>(QUICK_PROMPTS)
   const [input, setInput] = useState("")
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES)
@@ -348,21 +349,22 @@ export function CapybaraChatbot() {
                 : "border-primary/30 blur-slide-in"
             }`}
         >
-          {/* Header */}
-          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-border/70 bg-muted/40">
+          {/* Header — UI/UX Pro Max clean hierarchy (zero jargon unless user toggles dev stats) */}
+          <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border/70 bg-muted/35">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span
-                  className={`inline-block h-2 w-2 rounded-full ${strikes >= 3 ? "bg-destructive animate-ping" : "bg-primary"
-                    }`}
+                  aria-hidden="true"
+                  className={`inline-block h-2 w-2 rounded-full ${strikes >= 3 ? "bg-destructive animate-ping" : "bg-primary"}`}
                 />
-                <h2 className="font-mono text-xs font-bold tracking-[0.08em] uppercase text-foreground truncate">
-                  CAPY // ONSEN BUTLER
+                <h2 className="text-sm font-bold tracking-tight text-foreground truncate">
+                  Capy
                 </h2>
+                <span className="text-[11px] font-mono text-muted-foreground">· Onsen Butler</span>
               </div>
-              <div className="mt-1 flex items-center gap-2 text-[10px] font-mono text-muted-foreground">
-                <span>{getActiveEngineLabel()}</span>
-                <span className="text-border">|</span>
+              <div className="mt-1 flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
+                <span>{showDevStats ? getActiveEngineLabel() : "Local AI · Online"}</span>
+                <span aria-hidden="true" className="text-border">|</span>
                 <span
                   className={`inline-flex items-center gap-1 ${zenTone}`}
                   title="Capy's patience for off-topic questions"
@@ -386,14 +388,30 @@ export function CapybaraChatbot() {
                 </span>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={handleClose}
-              aria-label="Close chat and let Capy return to his hot tub"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-colors cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowDevStats((v) => !v)}
+                aria-pressed={showDevStats}
+                aria-label="Toggle local AI model telemetry"
+                title="Show/hide local AI model stats"
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                  showDevStats
+                    ? "text-primary bg-primary/15"
+                    : "text-muted-foreground hover:text-foreground hover:bg-primary/10"
+                }`}
+              >
+                <Info aria-hidden="true" className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label="Close chat and let Capy return to his hot tub"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-colors cursor-pointer"
+              >
+                <X aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           {/* Messages */}
@@ -416,20 +434,21 @@ export function CapybaraChatbot() {
                   {msg.text}
                 </div>
 
-                {msg.llm && !msg.isGlitch ? (
-                  <span className="mt-1 px-1 text-[10px] font-mono text-primary/80">
-                    capy-gpt-v1 · {msg.llm.tokensPerSec.toFixed(0)} tok/s · ppl {msg.llm.perplexity ?? 1.11} ·{" "}
-                    {msg.llm.latencyMs.toFixed(0)}ms
-                  </span>
-                ) : (
-                  msg.neural &&
-                  !msg.isGlitch && (
-                    <span className="mt-1 px-1 text-[10px] font-mono text-muted-foreground/75">
-                      capy-net · {msg.neural.intent} ({(msg.neural.confidence * 100).toFixed(0)}%) ·{" "}
-                      {msg.neural.latencyMs.toFixed(1)}ms
+                {showDevStats &&
+                  (msg.llm && !msg.isGlitch ? (
+                    <span className="mt-1 px-1 text-[10px] font-mono text-primary/80">
+                      capy-gpt-v1 · {msg.llm.tokensPerSec.toFixed(0)} tok/s · ppl {msg.llm.perplexity ?? 1.03} ·{" "}
+                      {msg.llm.latencyMs.toFixed(0)}ms
                     </span>
-                  )
-                )}
+                  ) : (
+                    msg.neural &&
+                    !msg.isGlitch && (
+                      <span className="mt-1 px-1 text-[10px] font-mono text-muted-foreground/75">
+                        capy-net · {msg.neural.intent} ({(msg.neural.confidence * 100).toFixed(0)}%) ·{" "}
+                        {msg.neural.latencyMs.toFixed(1)}ms
+                      </span>
+                    )
+                  ))}
 
                 {msg.showPronounce && (
                   <button
@@ -482,23 +501,28 @@ export function CapybaraChatbot() {
             <div ref={scrollEndRef} />
           </div>
 
-          {/* Dynamic contextual starter / follow-up prompts */}
-          <div className="px-3 py-2 border-t border-border/60 flex gap-1.5 overflow-x-auto no-scrollbar">
-            {suggestions.map((q) => (
-              <button
-                key={q}
-                type="button"
-                disabled={exploitPhase !== "idle" || isSmacking}
-                onClick={() => void submitQuestion(q)}
-                className="shrink-0 rounded-full border border-border/80 bg-background/70 hover:border-primary/50 hover:text-primary px-2.5 py-1 text-[11px] font-mono text-muted-foreground transition-colors cursor-pointer disabled:opacity-40"
-              >
-                {q}
-              </button>
-            ))}
+          {/* Dynamic follow-up question tags (wrap cleanly in 2 compact rows — zero awkward clipping!) */}
+          <div className="px-3.5 py-2.5 border-t border-border/60 bg-muted/20">
+            <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-muted-foreground mb-1.5">
+              Try asking next
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {suggestions.slice(0, 4).map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  disabled={exploitPhase !== "idle" || isSmacking}
+                  onClick={() => void submitQuestion(q)}
+                  className="rounded-lg border border-border/80 bg-background/80 hover:border-primary/50 hover:bg-primary/10 hover:text-primary px-2.5 py-1.5 text-[11px] font-medium text-foreground/85 transition-colors cursor-pointer disabled:opacity-40"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Input bar */}
-          <form onSubmit={handleFormSubmit} className="p-2.5 border-t border-border/70 flex items-center gap-2 bg-background/60">
+          <form onSubmit={handleFormSubmit} className="p-2.5 border-t border-border/70 flex items-center gap-2 bg-background/70">
             <input
               ref={inputRef}
               type="text"
@@ -506,17 +530,17 @@ export function CapybaraChatbot() {
               value={input}
               disabled={isSmacking || exploitPhase !== "idle"}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="ask about Geuel, or test my patience..."
+              placeholder="Ask anything about Geuel..."
               aria-label="Talk to Capy"
-              className="flex-1 min-w-0 rounded-xl border border-border/80 bg-background/80 px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/75 focus:outline-none focus:border-primary/60 disabled:opacity-50"
+              className="flex-1 min-w-0 min-h-10 rounded-xl border border-border/80 bg-background/90 px-3.5 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/80 focus:outline-none focus:border-primary/60 disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={!input.trim() || isSmacking || exploitPhase !== "idle"}
               aria-label="Send message"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground disabled:opacity-40 hover:opacity-90 transition-opacity cursor-pointer"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground disabled:opacity-40 hover:opacity-90 transition-opacity cursor-pointer"
             >
-              <CornerDownLeft className="h-4 w-4" />
+              <CornerDownLeft aria-hidden="true" className="h-4 w-4" />
             </button>
           </form>
         </section>

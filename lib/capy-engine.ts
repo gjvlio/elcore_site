@@ -104,6 +104,62 @@ function tryCapyGPT(topic: string, question: string) {
 let lastRequestAt = 0
 const MAX_INPUT_CHARS = 280
 
+/**
+ * Normalizes messy human texting, SMS shorthand, and broken grammar before NLU/BM25
+ * (e.g. "whos hes fav proj rn abt ai?" -> "who is he is favorite project right now about ai?").
+ */
+const SLANG_MAP: Record<string, string> = {
+  u: "you",
+  ur: "your",
+  r: "are",
+  abt: "about",
+  bout: "about",
+  b4: "before",
+  bc: "because",
+  cuz: "because",
+  cos: "because",
+  fav: "favorite",
+  fave: "favorite",
+  proj: "project",
+  projs: "projects",
+  exp: "experience",
+  internshp: "internship",
+  whos: "who is",
+  whats: "what is",
+  hes: "he is",
+  wheres: "where is",
+  hows: "how is",
+  wanna: "want to",
+  gonna: "going to",
+  rn: "right now",
+  pls: "please",
+  plz: "please",
+  info: "about",
+  bg: "background",
+  comp: "computer",
+  dev: "developer",
+  swe: "software engineer",
+  ml: "ml",
+  ai: "ai",
+  cv: "resume",
+}
+
+function normalizeCasualInput(raw: string): string {
+  return raw
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .map((word) => {
+      const stripped = word.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "")
+      const mapped = SLANG_MAP[stripped]
+      return mapped ?? word
+    })
+    .join(" ")
+}
+
+const PORTFOLIO_CLARIFY_CUE_RE =
+  /\b(geuel|elcore|he|him|his|capy|portfolio|project|projects|work|coding|code|developer|engineer|site|website|app|build|built|skill|skills|intern|school|resume|hire|available|start|help|this|that)\b/i
+
 const STOP_WORDS = new Set([
   "a", "an", "the", "is", "are", "was", "were", "be", "been", "being",
   "do", "does", "did", "have", "has", "had", "can", "could", "would",
@@ -280,9 +336,9 @@ function findProjectsByFuzzyText(rawInput: string, tokens: string[]): Project[] 
 }
 
 function projectFollowUpChips(project: Project): string[] {
-  const chips = [`${project.title} stack?`, `${project.title} metrics?`, `Open ${project.title}`]
-  if (project.demo) chips.push(`${project.title} demo?`)
-  else if (project.github) chips.push(`${project.title} github?`)
+  const chips = [`How does ${project.title} work?`, `What tech did he use?`, `Open ${project.title}`]
+  if (project.demo) chips.push(`Try ${project.title} live`)
+  else if (project.github) chips.push(`${project.title} code?`)
   return chips
 }
 
@@ -711,12 +767,13 @@ function handleProjectFollowUp(
 
   if (
     hasAnyFuzzy(allTokens, ["metric", "metrics", "result", "results", "score", "accuracy", "stats", "numbers", "baseline"]) ||
-    allTokens.includes("auc")
+    allTokens.includes("auc") ||
+    /\bhow\s+well\s+does\s+it\s+work\b/i.test(lower)
   ) {
     return {
       text: project.metrics?.length
-        ? `${project.title} headline numbers: ${project.metrics.join(" · ")}.\n${project.highlights[0] ?? ""}`
-        : `${project.title} highlight: ${project.highlights[0] ?? project.summary}`,
+        ? `${project.title} highlights: ${project.metrics.join(" · ")}. Basically, ${project.summary.charAt(0).toLowerCase()}${project.summary.slice(1)}`
+        : `${project.title}: ${project.summary}`,
       links: [{ label: `Open ${project.title}`, href: `/projects/${project.slug}` }],
       suggestions: projectFollowUpChips(project),
       source: "local-bm25",
@@ -777,7 +834,8 @@ export async function askCapy(
   }
   lastRequestAt = now
 
-  const question = rawInput.trim().slice(0, MAX_INPUT_CHARS)
+  const questionRaw = rawInput.trim().slice(0, MAX_INPUT_CHARS)
+  const question = normalizeCasualInput(questionRaw)
   const { strikes, lastProjectSlug, lastTopic = null, lastMentionedSlugs = [] } = state
 
   if (!question) {
@@ -860,6 +918,46 @@ export async function askCapy(
       nextStrikes: 0,
       lastProjectSlug,
       lastTopic: "bio",
+    }
+  }
+
+  // 0d. Focused, bite-sized personal sub-questions (1-2 short sentences, zero info-dump!)
+  if (/\b(what\s+games?|gaming|elden\s*ring|wukong|genshin|nilalaro)\b/i.test(question)) {
+    return {
+      text: "Lately Geuel's into Souls-like games like Elden Ring and Black Myth: Wukong — plus Genshin Impact!",
+      suggestions: ["Tell me about his band", "Go-to food & coffee?", "Best AI/ML projects?"],
+      source: activeSource,
+      neural: neuralMeta,
+      matchedTopic: "personal-games",
+      nextStrikes: 0,
+      lastProjectSlug,
+      lastTopic: "hobbies",
+    }
+  }
+
+  if (/\b(band|misisjones|sing|singer|vocalist|piano|music|spotify|opm|instruments?)\b/i.test(question)) {
+    return {
+      text: "He's the main vocalist of @misisjones on IG and just bought a piano to push his music further! Usually he just shuffles his 1.5k liked 70s soft rock and classic OPM songs on Spotify.",
+      suggestions: ["What games does he play?", "What's he building next?", "Go-to food & coffee?"],
+      source: activeSource,
+      neural: neuralMeta,
+      matchedTopic: "personal-music",
+      nextStrikes: 0,
+      lastProjectSlug,
+      lastTopic: "hobbies",
+    }
+  }
+
+  if (/\b(food|eat|coffee|dokito|noodles|drink|fuel|snack)\b/i.test(question) && /\b(geuel|his|he|coding|fuel|favorite|go-to|dokito)\b/i.test(question)) {
+    return {
+      text: "His go-to coding fuel is black coffee, instant noodles, and Dokito Burger!",
+      suggestions: ["What games does he play?", "Tell me about his band", "Who is Kopi?"],
+      source: activeSource,
+      neural: neuralMeta,
+      matchedTopic: "personal-fuel",
+      nextStrikes: 0,
+      lastProjectSlug,
+      lastTopic: "hobbies",
     }
   }
 
@@ -1285,6 +1383,19 @@ export async function askCapy(
     meta: ["meta-capybara"],
   }
 
+  const topicFollowUps: Record<string, string[]> = {
+    bio: ["How do you say his name?", "What are his hobbies?", "What's his best project?", "Why 'elcore.'?"],
+    hobbies: ["What games does he play?", "Tell me about his band", "Go-to food & coffee?", "What's his dream job?"],
+    origin_dreams: ["What's his favorite project?", "What are his hobbies?", "How do I contact him?"],
+    upcoming: ["Tell me about DeepSentinel", "What are his hobbies?", "How do I contact him?"],
+    elcore_lore: ["Who is Geuel?", "What are his hobbies?", "How do you work, Capy?"],
+    experience: ["How long was it?", "What else has he done?", "What tech does he use?", "Copy his email"],
+    education: ["Where did he intern?", "Best AI/ML projects?", "What's his dream job?"],
+    skills: ["Best AI/ML projects?", "Which projects are live?", "Where did he intern?"],
+    contact: ["Copy his email", "Open his resume", "Pitch Geuel"],
+    meta: ["Who is Geuel?", "Why 'elcore.'?", "What's his best project?"],
+  }
+
   // If CapyBrainNet-v3 is confident about a profile topic (e.g. Taglish "saan nag intern si geuel" -> experience 96%),
   // route directly to that grounded topic doc without letting BM25 get hijacked!
   if (
@@ -1305,7 +1416,7 @@ export async function askCapy(
       return {
         text: gpt ? gpt.text : `${calmPrefix}${body}`,
         links: matchedDocs[0].links,
-        suggestions: QUICK_PROMPTS.slice(0, 4),
+        suggestions: topicFollowUps[neuralPred.topTopic] ?? QUICK_PROMPTS.slice(0, 4),
         source: gpt ? "local-onnx" : "local-neural",
         neural: neuralMeta,
         llm: gpt
@@ -1341,8 +1452,28 @@ export async function askCapy(
 
   const top = ranked[0]
 
-  // Off-topic -> Escalate Capy's 5-strike patience meter!
+  // Off-topic vs Ambiguous/Unclear:
+  // If the user was clearly trying to ask about Geuel/the site (pronouns/portfolio cues) or phrased something
+  // too vaguely, ask to clarify WITHOUT unfairly docking a ZEN strike!
   if (!top || top.score < 1.35) {
+    const looksAmbiguousPortfolio =
+      PORTFOLIO_CLARIFY_CUE_RE.test(question) &&
+      !(neuralPred && neuralPred.intent === "off_topic" && neuralPred.confidence >= 0.9)
+
+    if (looksAmbiguousPortfolio) {
+      return {
+        text: "hmm, didn't quite catch what you meant — no worries though! Did you want to know about one of these?",
+        suggestions: ["Who is Geuel?", "Best AI/ML projects?", "Where did he intern?", "How do I contact him?"],
+        source: activeSource,
+        neural: neuralMeta,
+        matchedTopic: "clarify-ambiguous",
+        nextStrikes: strikes,
+        lastProjectSlug,
+        lastTopic,
+        lastMentionedSlugs,
+      }
+    }
+
     const nextStrikes = Math.min(5, strikes + 1)
     const smack = nextStrikes >= 5
     return {

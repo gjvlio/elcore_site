@@ -95,20 +95,21 @@ export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) 
       <p className="mb-3 sm:mb-4 font-light tracking-[0.28em] uppercase text-xs sm:text-sm md:text-base bg-gradient-to-r from-primary/90 via-secondary/90 to-accent/90 bg-clip-text text-transparent">
         Geuel John Rivera · This is
       </p>
-      <h1 className="inline-flex items-center justify-center text-5xl sm:text-7xl md:text-9xl font-bold font-mono tracking-[-0.03em] drop-shadow-[0_0_40px_rgba(225,120,40,0.35)] dark:drop-shadow-[0_0_40px_rgba(68,255,136,0.5)]">
+      <h1 className="inline-flex items-center justify-center text-5xl sm:text-7xl md:text-9xl font-bold font-mono tracking-[-0.03em] drop-shadow-[0_2px_20px_rgba(225,120,40,0.22)] dark:drop-shadow-[0_2px_22px_rgba(68,255,136,0.22)]">
         <span className="heading-gradient-hover pointer-events-auto cursor-default">
           {renderText()}
         </span>
         <span
+          aria-hidden="true"
           className={`inline-block w-1 sm:w-1.5 h-12 sm:h-20 md:h-32 bg-primary ml-1.5 sm:ml-2 ${
             isTypingComplete ? "cursor-blink" : ""
           }`}
         />
       </h1>
 
-      <div className="mt-6 sm:mt-8 max-w-2xl mx-auto">
-        <div className="dark-card-rim backdrop-blur-xl backdrop-saturate-180 bg-background/55 dark:bg-background/70 rounded-2xl px-4 py-3.5 sm:px-6 sm:py-4 border border-primary/25 shadow-[0_0_30px_rgba(225,120,40,0.1)] dark:shadow-[0_0_30px_rgba(68,255,136,0.12)]">
-          <p className="text-sm sm:text-base md:text-lg font-light leading-relaxed text-foreground/90">
+      <div className="mt-6 sm:mt-8 max-w-xl mx-auto">
+        <div className="dark-card-rim backdrop-blur-md bg-background/72 dark:bg-background/78 rounded-xl px-4 py-3.5 sm:px-6 sm:py-4 border border-border/80 text-center">
+          <p className="text-sm sm:text-base md:text-[17px] font-normal leading-relaxed text-foreground/90">
             {BIO_TOKENS.map((tok, i) => (
               <span
                 key={i}
@@ -127,17 +128,17 @@ export function TypingText({ onEasterEgg, onExploreProjects }: TypingTextProps) 
         <button type="button" onClick={onExploreProjects} className="rim-glow-btn cursor-pointer">
           <span className="rim-glow-inner">
             Explore Projects
-            <ArrowDown className="ml-2 h-4 w-4" />
+            <ArrowDown aria-hidden="true" className="ml-2 h-4 w-4" />
           </span>
         </button>
         <Button
           size="lg"
           variant="outline"
           asChild
-          className="min-h-11 rounded-full px-5 bg-background/60 backdrop-blur-md backdrop-saturate-180 border-primary/35 hover:bg-primary/10 hover:border-primary active:scale-[0.98] transition-transform"
+          className="min-h-11 rounded-full px-5 bg-background/70 backdrop-blur-md border-border/80 hover:bg-primary/10 hover:border-primary/60 active:scale-[0.98] transition-transform cursor-pointer"
         >
           <a href="/RIVERA_Resume.pdf" target="_blank" rel="noopener noreferrer">
-            <FileText className="mr-2 h-4 w-4 text-primary" />
+            <FileText aria-hidden="true" className="mr-2 h-4 w-4 text-primary" />
             Resume
           </a>
         </Button>

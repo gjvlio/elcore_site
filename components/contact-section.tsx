@@ -50,15 +50,17 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-16 sm:py-22 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto w-full">
-        {/* Compact Header */}
-        <div className="text-center mb-8 sm:mb-10">
-          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
-            // Connect
-          </p>
-          <h2 className="heading-gradient-hover inline-block text-3xl sm:text-5xl font-bold tracking-[-0.025em] mb-3">
-            Get In Touch
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        {/* Left-aligned editorial header matching 01 / 02 / 03 rhythm */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-border/60">
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-primary/85 mb-1.5">
+              03 / Connect
+            </p>
+            <h2 className="heading-gradient-hover inline-block text-3xl sm:text-5xl font-bold tracking-[-0.025em]">
+              Get In Touch
+            </h2>
+          </div>
+          <p className="text-muted-foreground text-sm sm:text-base max-w-md md:text-right leading-relaxed">
             Graduating BSCS student at PUP, former LexMeet SWE Intern &amp; DOST scholar open to software engineering,
             full-stack, and AI/ML opportunities.
           </p>

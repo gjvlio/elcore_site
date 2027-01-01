@@ -327,9 +327,9 @@ const leadProjectTitle = projects[0]?.title ?? "his top project"
 
 export const QUICK_PROMPTS = [
   "Who is Geuel?",
-  "Best AI/ML projects?",
+  "How do you say his name?",
   `Tell me about ${leadProjectTitle}`,
-  "LexMeet internship?",
-  "Tech stack?",
-  "Copy his email",
+  "What are his hobbies?",
+  "What's he building next?",
+  "How do I contact him?",
 ]
