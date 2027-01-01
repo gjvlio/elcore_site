@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
             letterSpacing: "0.08em",
           }}
         >
-          <span>PORTFOLIO // 2026</span>
+          <span>PORTFOLIO // 2027</span>
           <span>AI/ML • CV • FULL-STACK</span>
         </div>
 
@@ -70,8 +70,8 @@ export default function OpenGraphImage() {
             color: "#86efac",
           }}
         >
-          <span>PUP BSCS</span>
-          <span>elcore.vercel.app</span>
+          <span>PUP BSCS &apos;27</span>
+          <span>elcore.studio</span>
         </div>
       </div>
     ),

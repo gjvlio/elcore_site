@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { projects } from "@/lib/projects"
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://elcore-site.vercel.app"
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://elcore.studio"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()

@@ -16,7 +16,7 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://elcore-site.vercel.app"
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://elcore.studio"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -182,7 +182,7 @@ export function ContactSection() {
         </div>
 
         <footer className="mt-10 sm:mt-12 text-center text-xs text-muted-foreground font-mono">
-          <p>© 2026 Geuel John Rivera (elcore). Built with Next.js &amp; Tailwind CSS.</p>
+          <p>© 2027 Geuel John Rivera (elcore). Built with Next.js &amp; Tailwind CSS.</p>
         </footer>
       </div>
     </section>
